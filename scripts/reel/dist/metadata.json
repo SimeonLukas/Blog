@@ -1,254 +1,247 @@
 {
     "audioUrl": [
-        "src/music/music00008.mp3"
+        "src/music/music00004.mp3"
     ],
     "images": [
         "src/images/reel.jpg"
     ],
     "words": [
         {
-            "word": "Mit",
-            "start": 0,
-            "end": 0.44,
-            "confidence": "0.9896273",
-            "punctuated_word": "Mit"
-        },
-        {
             "word": "dustyPad",
-            "start": 0.46,
-            "end": 1.3,
-            "confidence": "0.9397768",
+            "start": 0,
+            "end": 0.84,
+            "confidence": "0.9789650",
             "punctuated_word": "dustyPad"
         },
         {
-            "word": "wird",
-            "start": 1.32,
-            "end": 1.84,
-            "confidence": "0.9453045",
-            "punctuated_word": "wird"
+            "word": "turns",
+            "start": 0.86,
+            "end": 1.46,
+            "confidence": "0.9735504",
+            "punctuated_word": "turns"
         },
         {
-            "word": "ein",
+            "word": "an",
+            "start": 1.48,
+            "end": 1.84,
+            "confidence": "0.9774759",
+            "punctuated_word": "an"
+        },
+        {
+            "word": "old",
             "start": 1.86,
             "end": 2.3,
-            "confidence": "0.9251130",
-            "punctuated_word": "ein"
-        },
-        {
-            "word": "altes",
-            "start": 2.32,
-            "end": 2.92,
-            "confidence": "0.9950844",
-            "punctuated_word": "altes"
+            "confidence": "0.9802029",
+            "punctuated_word": "old"
         },
         {
             "word": "iPad",
-            "start": 2.94,
-            "end": 3.46,
-            "confidence": "0.9172375",
+            "start": 2.32,
+            "end": 2.84,
+            "confidence": "0.9891758",
             "punctuated_word": "iPad"
         },
         {
-            "word": "zum",
-            "start": 3.48,
-            "end": 3.92,
-            "confidence": "0.9338921",
-            "punctuated_word": "zum"
+            "word": "into",
+            "start": 2.86,
+            "end": 3.38,
+            "confidence": "0.9026256",
+            "punctuated_word": "into"
         },
         {
-            "word": "Bedienfeld",
-            "start": 3.94,
-            "end": 4.94,
-            "confidence": "0.9114662",
-            "punctuated_word": "Bedienfeld"
+            "word": "a",
+            "start": 3.4,
+            "end": 3.68,
+            "confidence": "0.9326506",
+            "punctuated_word": "a"
         },
         {
-            "word": "für",
-            "start": 4.96,
-            "end": 5.4,
-            "confidence": "0.9556204",
-            "punctuated_word": "für"
+            "word": "control",
+            "start": 3.7,
+            "end": 4.46,
+            "confidence": "0.9749446",
+            "punctuated_word": "control"
         },
         {
-            "word": "den",
-            "start": 5.42,
-            "end": 5.86,
-            "confidence": "0.9694604",
-            "punctuated_word": "den"
+            "word": "panel",
+            "start": 4.48,
+            "end": 5.08,
+            "confidence": "0.9591952",
+            "punctuated_word": "panel"
+        },
+        {
+            "word": "for",
+            "start": 5.1,
+            "end": 5.54,
+            "confidence": "0.9154433",
+            "punctuated_word": "for"
+        },
+        {
+            "word": "your",
+            "start": 5.56,
+            "end": 6.08,
+            "confidence": "0.9662802",
+            "punctuated_word": "your"
         },
         {
             "word": "Mac.",
-            "start": 5.88,
-            "end": 6.4,
-            "confidence": "0.9914014",
+            "start": 6.1,
+            "end": 6.62,
+            "confidence": "0.9650739",
             "punctuated_word": "Mac."
         },
         {
-            "word": "Dazu",
-            "start": 6.72,
-            "end": 7.24,
-            "confidence": "0.9480822",
-            "punctuated_word": "Dazu"
+            "word": "Plus",
+            "start": 6.94,
+            "end": 7.46,
+            "confidence": "0.9818585",
+            "punctuated_word": "Plus"
         },
         {
-            "word": "gibt’s",
-            "start": 7.26,
-            "end": 7.94,
-            "confidence": "0.9885805",
-            "punctuated_word": "gibt’s"
+            "word": "a",
+            "start": 7.48,
+            "end": 7.76,
+            "confidence": "0.9166806",
+            "punctuated_word": "a"
         },
         {
-            "word": "einen",
-            "start": 7.96,
-            "end": 8.56,
-            "confidence": "0.9028947",
-            "punctuated_word": "einen"
+            "word": "quick",
+            "start": 7.78,
+            "end": 8.38,
+            "confidence": "0.9404108",
+            "punctuated_word": "quick"
         },
         {
-            "word": "kleinen",
-            "start": 8.58,
-            "end": 9.34,
-            "confidence": "0.9424995",
-            "punctuated_word": "kleinen"
+            "word": "monthly",
+            "start": 8.4,
+            "end": 9.16,
+            "confidence": "0.9074052",
+            "punctuated_word": "monthly"
         },
         {
-            "word": "Monatsrückblick",
-            "start": 9.36,
-            "end": 10.76,
-            "confidence": "0.9313236",
-            "punctuated_word": "Monatsrückblick"
+            "word": "recap",
+            "start": 9.18,
+            "end": 9.78,
+            "confidence": "0.9200880",
+            "punctuated_word": "recap"
         },
         {
-            "word": "und",
-            "start": 10.78,
-            "end": 11.22,
-            "confidence": "0.9727563",
-            "punctuated_word": "und"
+            "word": "and",
+            "start": 9.8,
+            "end": 10.24,
+            "confidence": "0.9844603",
+            "punctuated_word": "and"
         },
         {
-            "word": "einen",
-            "start": 11.24,
-            "end": 11.84,
-            "confidence": "0.9937147",
-            "punctuated_word": "einen"
+            "word": "an",
+            "start": 10.26,
+            "end": 10.62,
+            "confidence": "0.9627450",
+            "punctuated_word": "an"
         },
         {
-            "word": "optionalen",
-            "start": 11.86,
-            "end": 12.86,
-            "confidence": "0.9846490",
-            "punctuated_word": "optionalen"
+            "word": "optional",
+            "start": 10.64,
+            "end": 11.48,
+            "confidence": "0.9999936",
+            "punctuated_word": "optional"
         },
         {
-            "word": "Rahmen",
-            "start": 12.88,
-            "end": 13.56,
-            "confidence": "0.9682059",
-            "punctuated_word": "Rahmen"
+            "word": "3D-printed",
+            "start": 11.5,
+            "end": 12.5,
+            "confidence": "0.9986022",
+            "punctuated_word": "3D-printed"
         },
         {
-            "word": "aus",
-            "start": 13.58,
-            "end": 14.02,
-            "confidence": "0.9878266",
-            "punctuated_word": "aus"
-        },
-        {
-            "word": "dem",
-            "start": 14.04,
-            "end": 14.48,
-            "confidence": "0.9520625",
-            "punctuated_word": "dem"
-        },
-        {
-            "word": "3D-Drucker.",
-            "start": 14.5,
-            "end": 15.58,
-            "confidence": "0.9112620",
-            "punctuated_word": "3D-Drucker."
+            "word": "frame.",
+            "start": 12.52,
+            "end": 13.2,
+            "confidence": "0.9752354",
+            "punctuated_word": "frame."
         },
         {
             "word": "Schau",
-            "start": 15.9,
-            "end": 16.5,
-            "confidence": "0.9045433",
+            "start": 13.52,
+            "end": 14.12,
+            "confidence": "0.9864532",
             "punctuated_word": "Schau"
         },
         {
             "word": "auf",
-            "start": 16.52,
-            "end": 16.96,
-            "confidence": "0.9232136",
+            "start": 14.14,
+            "end": 14.58,
+            "confidence": "0.9347038",
             "punctuated_word": "auf"
         },
         {
             "word": "meinen",
-            "start": 16.98,
-            "end": 17.66,
-            "confidence": "0.9657881",
+            "start": 14.6,
+            "end": 15.28,
+            "confidence": "0.9722606",
             "punctuated_word": "meinen"
         },
         {
             "word": "Blog,",
-            "start": 17.68,
-            "end": 18.28,
-            "confidence": "0.9729283",
+            "start": 15.3,
+            "end": 15.9,
+            "confidence": "0.9595369",
             "punctuated_word": "Blog,"
         },
         {
             "word": "um",
-            "start": 18.3,
-            "end": 18.66,
-            "confidence": "0.9839242",
+            "start": 15.92,
+            "end": 16.28,
+            "confidence": "0.9535302",
             "punctuated_word": "um"
         },
         {
             "word": "mehr",
-            "start": 18.68,
-            "end": 19.2,
-            "confidence": "0.9963745",
+            "start": 16.3,
+            "end": 16.82,
+            "confidence": "0.9811953",
             "punctuated_word": "mehr"
         },
         {
             "word": "zu",
-            "start": 19.22,
-            "end": 19.58,
-            "confidence": "0.9103492",
+            "start": 16.84,
+            "end": 17.2,
+            "confidence": "0.9417346",
             "punctuated_word": "zu"
         },
         {
             "word": "erfahren.",
-            "start": 19.6,
-            "end": 20.52,
-            "confidence": "0.9617074",
+            "start": 17.22,
+            "end": 18.14,
+            "confidence": "0.9711806",
             "punctuated_word": "erfahren."
         },
         {
             "word": "Link",
-            "start": 20.84,
-            "end": 21.36,
-            "confidence": "0.9753472",
+            "start": 18.46,
+            "end": 18.98,
+            "confidence": "0.9025667",
             "punctuated_word": "Link"
         },
         {
             "word": "in",
-            "start": 21.38,
-            "end": 21.74,
-            "confidence": "0.9967009",
+            "start": 19,
+            "end": 19.36,
+            "confidence": "0.9999765",
             "punctuated_word": "in"
         },
         {
             "word": "der",
-            "start": 21.76,
-            "end": 22.2,
-            "confidence": "0.9978029",
+            "start": 19.38,
+            "end": 19.82,
+            "confidence": "0.9603733",
             "punctuated_word": "der"
         },
         {
             "word": "Bio.",
-            "start": 22.22,
-            "end": 22.74,
-            "confidence": "0.9024380",
+            "start": 19.84,
+            "end": 20.36,
+            "confidence": "0.9886520",
             "punctuated_word": "Bio."
         }
     ]
