@@ -1,8 +1,7 @@
 +++
-title = "dustyPad: Turn an Old iPad into a Macropad"
-date = 2026-11-19
-description = "dustyPad turns an old iPad or browser-equipped tablet into a Macropad and widget display for your Mac. What it can do and what you need."
-draft = true
+title = "dustyPad: Turn an old iPad into a remote control for your Mac"
+date = 2026-11-30
+description = "dustyPad turns an old iPad into a control panel for your Mac. Plus a quick monthly recap and an optional 3D-printed frame."
 [taxonomies]
 tags = ["tutorial", "hardware", "software", "mac", "ipad", "dashboard", "browser", "smart-home"]
 [extra]
@@ -10,79 +9,77 @@ vgwort = "https://vg04.met.vgwort.de/na/dc3ba8d8680744d68b11f0c81d6e8c04"
 comment = true
 +++
 
-# Give an old iPad a new purpose
+# The old iPad has a job again
 
-Do you have an old iPad in a drawer that has become too slow for modern apps? It may still be perfectly useful as a dashboard or a screen with a few big buttons on your desk. I have used an old iPad as a smart-home dashboard before. Now I have come across **dustyPad**, which turns a tablet with a browser into a Macropad and widget display for your Mac.
+Toward the end of most months, I think: there’s not much to post about this time. Then I run through what I’ve actually done: tried out the Inkling 2 Mini, used DeepSeek to write a game for feiafanga, updated feiafanga itself. And that’s just what comes to mind first.
 
-I like the idea: instead of buying a separate device with buttons, you use a screen you already own. Play and pause, volume, microphone mute, or opening a frequently used app can all be available on a custom interface. Widgets for the time, weather, or currently playing track can sit alongside them.
+AI lets me try more ideas than I used to. That doesn’t mean I write about more of them. By then I’m usually already on to the next idea. My friend [J.](https://enthusiastic.dev/blog/agent-skills-nicht-aus-dem-nebel-bauen/), on the other hand, always seems to find something to post about. So this time I’m taking a page out of J.’s book and picking just one thing: an old iPad that’s been gathering dust since I bought it. So it’s… dusty. Ha. Ha. Ha.
 
-> **To update before publishing:** After trying it out, add which old iPad or tablet you used and how the setup felt.
+<figure>
+  <img src="/posts/dustypad-altes-ipad-macropad/images/signal-2026-11-17-16-32-20-478.jpg" alt="Dusty iPad running dustyPad in a yellow 3D-printed frame">
+  <h4>The iPad is back on my desk, in a frame I printed myself.</h4>
+</figure>
 
-## What is dustyPad?
+## Too old for new apps, still good for buttons, switches, whatever
 
-dustyPad consists of a Mac app and a webpage for the tablet. The Mac app runs in the menu bar and hosts the interface on your local network. On the iPad, you simply open the address in a browser. There is no need to install an iPad app or download anything from the App Store.
+I once set up an old iPad as a smart home dashboard and then promptly put it back in the drawer. You don’t need a particularly fast tablet for a few switches and readouts. It just needs to turn on, connect to Wi-Fi, and open a web page.
 
-That is what makes it different from a regular web dashboard: the tablet is the control surface for your Mac. The Mac performs the actions, such as pausing music, changing the volume, or launching an app.
+That’s where [dustyPad](https://dustypad.com/) comes in. Now you know what I mean. The app turns an old tablet into a *macropad*. That sounds like specialist gear, but it’s really just a control panel with buttons you can set up yourself. Tap one to pause your music, tap another to mute your mic. There’s room beside them for a clock, the song that’s playing, or a volume slider.
 
-Both devices need to be on the same Wi-Fi network. When connecting for the first time, you enter a six-digit code shown on the Mac. According to the project, the code rotates every five minutes and can only be used once.
+What I like about it is that I don’t have to buy anything new. I already have a screen. It just spends a surprising amount of time in a drawer.
 
-## Which devices work?
+## What you need and how to get started
 
-On the tablet, all you need is a browser that can load the page. dustyPad lists Safari on iOS 9 or later as its minimum and also mentions Android tablets, Kindle Fire devices, and even older phones. The tablet does not need to be able to install a current app.
+Your Mac needs macOS 13 Ventura or later. On the iPad, the developer says Safari on iOS 9 or later is enough. It doesn’t have to be an iPad, either: an Android tablet, a Fire tablet, or even an old smartphone with a browser can do the job. Both devices need to be on the same Wi-Fi network.
 
-There is one important requirement on the other side: you need a Mac running macOS 13 Ventura or later. dustyPad is not a standalone dashboard application that runs on any web server. The Mac is the host and needs to be on while you use the tablet as a control panel.
+1. [Download dustyPad for macOS](https://github.com/mknarciso/dustypad-releases/releases), install it, and open it. It’ll appear in your Mac’s menu bar.
+2. On the tablet, open the address dustyPad shows on your Mac. There’s nothing to install on the tablet itself.
+3. Enter the six-digit code shown on your Mac. It’s single-use and, according to the developer, changes every five minutes.
+4. On the Mac, arrange the buttons and widgets the way you want them to appear on the tablet.
 
-## A custom 3D-printed frame
+<figure>
+  <img src="/posts/dustypad-altes-ipad-macropad/images/signal-2026-11-21-11-51-30-797.jpg" alt="iPad in a red frame showing the dustyPad interface">
+  <h4>The finished layout, with a clock, a volume slider, a mic button, and media controls.</h4>
+</figure>
 
-I have also added a [3D-printable frame configurator](konfigurator/index.html) for my first-generation iPad Air. You can adjust the frame in your browser, including its wall thickness, cable opening, back, and stand. Then you can export an OpenSCAD file or individual STL files for the frame, back plate, and feet.
+The Mac does the work; the tablet shows the buttons. If the Mac is off or dustyPad isn’t running, there’s no control panel. And unlike my smart home dashboard, dustyPad is mainly there to control the Mac. If what you really want is to switch lights on and off and check sensor readings, you’re better off with a dedicated [smart home dashboard](https://simeon.staneks.de/posts/ipad-air-gen1-dashboard-cheap-and-funny/).
 
-The configurator is a separate project, not a feature of dustyPad. It is designed specifically for the first-generation iPad Air (240 × 169.5 × 7.5 mm, landscape orientation, inserted from the top), so it will not fit arbitrary tablets. Check the dimensions and fit before printing. For the cleanest STL export, the configurator recommends exporting the OpenSCAD file.
+According to the developer, you don’t need an account or a cloud service for everyday use. The devices talk directly over your local network. The app goes online for the weather forecast, to verify the Pro license, and to check for updates.
 
-## What can the Macropad do?
+## Which buttons do you actually need?
 
-The free version already includes several useful actions:
+I’d start with three things: play/pause, a volume slider, and a big mute button. On a video call, a button on your desk is easier than hunting for the right window. And if there’s room left, I’d put the song title there too. No need to open the music app just to see what’s playing.
 
-- Control media and adjust the volume
-- Mute the microphone
-- Open apps or websites
-- Show the time, weather, and currently playing track
-- Customize the interface with themes and icons
+The free version covers all of that. It can also open apps and websites, and it comes with two themes. Pro is a one-time purchase, not a subscription. It’s mainly worth a look if you want to put your own keyboard shortcuts or actions from Apple’s Shortcuts app on a button. You also get timers, a world clock, and system stats.
 
-The Pro version adds features including custom keyboard shortcuts, Shortcuts app macros, timers, a Pomodoro timer, a world clock, and system information. According to the provider, the free version remains available forever, while Pro is a one-time purchase.
+A tablet isn’t quite a replacement for a Stream Deck. You can find physical buttons without looking. But on the tablet, I can make the mute button big enough that even I can hit it at six in the morning. And there’s still room for a clock.
 
-I find the combination interesting: one button can trigger an action while a nearby widget shows information. The tablet becomes more than a collection of links; it can be a small console tailored to your workspace.
+## An optional frame for the iPad Air
 
-## Setup without cables
+A tablet stand is enough to try it out. You don’t need a 3D printer to use dustyPad. Still, I wanted a frame that fit my first-generation iPad Air, so I built a [frame configurator](konfigurator/index.html).
 
-The setup sounds pleasantly straightforward:
+In the browser, you can choose how thick the frame should be, where the charging cable comes out, and whether you want feet. The iPad sits in landscape orientation and slides in from the top. The frame is sized for the original iPad Air (240 × 169.5 × 7.5 mm), not every tablet that runs dustyPad.
 
-1. Install and launch dustyPad on the Mac.
-2. Open a browser on the tablet and visit the local address shown by dustyPad.
-3. Enter the one-time pairing code from the Mac.
-4. Arrange the actions and widgets you want on the interface.
+When you’re ready to print, you can export individual OpenSCAD files. That’s the route the configurator recommends for getting the cleanest STL export.
 
-The connection runs over your local Wi-Fi. An account or cloud relay is not supposed to be required for normal use. According to the FAQ, some features can still use an internet connection—for example, weather, Pro license verification, and update checks.
+<figure>
+  <img src="/posts/dustypad-altes-ipad-macropad/images/signal-2026-11-21-11-50-36-478.jpg" alt="Dark blue frame with turquoise side pieces and an iPad fitted inside">
+  <h4>The first version, in blue and turquoise.</h4>
+</figure>
 
-## A Stream Deck from the drawer?
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+  <figure>
+    <img src="/posts/dustypad-altes-ipad-macropad/images/signal-2026-11-21-11-50-44-111.jpg" alt="Back of an iPad Air in a turquoise 3D-printed frame">
+    <h4>The frame from the back.</h4>
+  </figure>
+  <figure>
+    <img src="/posts/dustypad-altes-ipad-macropad/images/signal-2026-11-21-11-51-39-175.jpg" alt="Side view of the red 3D-printed iPad frame">
+    <h4>The cable runs out through the side.</h4>
+  </figure>
+</div>
 
-A real Stream Deck has physical keys. You can press them without looking and feel what you are pressing. A tablet cannot replace that. On the other hand, you may already own the screen, you can change the interface, and you can see widgets alongside the buttons.
+## Give it a try
 
-I would not see dustyPad as a perfect copy of a Stream Deck, but as an inexpensive way to give an old tablet another purpose. Especially if it is already on your desk and you want a few recurring actions within easy reach.
+If you already have a compatible Mac and an old tablet, I’d start with the free version and a few big buttons. You can decide later whether to print a frame, buy Pro, or go back to using the keys on your keyboard.
 
-It is not automatically the right solution as a smart-home dashboard, either: dustyPad's actions control the Mac. If you mainly want to operate lights, sensors, and other smart-home devices, you will still need an appropriate dashboard or smart-home integration.
-
-## Privacy and limitations
-
-The provider describes dustyPad as a local connection between the Mac and tablet: no account, no cloud relay, and no in-app telemetry. Pairing with a rotating code is a sensible measure so that not just any device on the Wi-Fi network can send actions to the Mac.
-
-Of course, that does not replace checking the software and your network settings yourself. The Mac also remains an essential part of the setup. If it is off or dustyPad is not running, the tablet control panel will not be available.
-
-## Is it worth trying?
-
-If you have an old iPad or another browser-equipped tablet lying around and use a Mac running Ventura or later, you can try dustyPad without buying new hardware. The free version already covers several common Macropad actions. A one-time Pro license adds more widgets, custom shortcuts, and themes.
-
-I especially like the idea: not every old device has to be thrown away just because its App Store selection has shrunk. If its browser still works, the tablet may still be useful as an interface.
-
-**Links:** [dustyPad](https://dustypad.com/) · [macOS downloads](https://github.com/mknarciso/dustypad-releases/releases)
-
-> **Check before publishing:** Try dustyPad on an older device of your own, add screenshots, and verify the price and system requirements on the project website.
+And if all the iPad ends up doing is pausing my music and telling me whether my mic is on, that’s still two more jobs than it had before.
