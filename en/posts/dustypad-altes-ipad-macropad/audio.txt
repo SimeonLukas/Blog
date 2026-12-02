@@ -1,0 +1,47 @@
+Gegen Ende des Monats denke ich fast immer: Ach, diesmal gibt’s eigentlich nicht viel zu erzählen.
+
+Und dann gehe ich kurz durch, was ich so gemacht habe. Ich hab das Inkling Zwei Mini ausprobiert. Mit DeepSeek hab ich ein Spiel für feiafanga programmiert. Feiafanga selbst hab ich auch noch aktualisiert. Und das sind nur die Sachen, die mir spontan einfallen.
+
+Mit KI kann ich heute mehr Ideen ausprobieren als früher. Das heißt aber nicht, dass ich mehr darüber schreibe. Wenn ich mit einer Sache fertig bin, bin ich im Kopf meistens schon bei der nächsten.
+
+Mein Freund J. schafft es dagegen irgendwie immer, ein Thema für einen Beitrag zu finden. Also mach ich’s heute wie J. und such mir eine Sache raus.
+
+Ein altes iPad. Das hat seit dem Kauf vor allem eins gemacht: Staub gesammelt. Es war also, na ja, dusty.
+
+Und die App, um die’s heute geht, heißt dustyPad. Drei Mal ha. Damit hätten wir den schlechtesten Witz der Folge schon mal hinter uns.
+
+Ich hab früher schon mal ein altes iPad als Smart-Home-Dashboard eingerichtet. Das war ein voller Erfolg: Ich hab’s eingerichtet und danach wieder in die Schublade gelegt.
+
+Dabei ist die Idee gar nicht schlecht. Für ein paar Schalter und Anzeigen muss ein Tablet nicht besonders schnell sein. Es muss angehen, ins WLAN kommen und eine Webseite öffnen können.
+
+Genau das nutzt dustyPad. Die App läuft auf dem Mac, und auf dem iPad öffne ich einfach eine Seite im Browser. Auf dem iPad muss ich also gar nichts installieren.
+
+Das Ergebnis nennt sich Macropad. Klingt erst mal nach Spezialzubehör, ist aber einfach eine Fernbedienung mit Knöpfen, die ich selbst belegen kann. Musik pausieren. Lautstärke ändern. Mikrofon stummschalten. Und daneben ist noch Platz für eine Uhr oder den Titel vom Song, der gerade läuft.
+
+Ich würde mit drei Sachen anfangen: Play und Pause, einem Lautstärkeregler und einem großen Knopf fürs Mikrofon. Gerade im Videocall finde ich das praktisch. Statt erst mal das richtige Fenster zu suchen, tipp ich einfach auf den Knopf neben der Tastatur.
+
+Und wenn ich wissen will, welcher Song da gerade läuft, muss ich dafür nicht extra die Musik-App aufmachen. Ein Blick aufs iPad reicht.
+
+Wie kommt das Ganze jetzt aufs Tablet?
+
+Auf dem Mac brauchst du macOS dreizehn Ventura oder neuer. Auf dem iPad reicht laut Entwickler Safari ab iOS neun. Es muss aber kein iPad sein. Ein altes Android-Tablet oder ein ausrangiertes Smartphone mit Browser kann auch reichen.
+
+Du startest dustyPad auf dem Mac. Dann öffnest du auf dem Tablet die Adresse, die dir die App anzeigt. Beide Geräte sind im selben WLAN. Jetzt noch den sechsstelligem Code vom Mac eingeben – und dann kannst du dir die Knöpfe und Anzeigen so hinlegen, wie du sie brauchst.
+
+Der Mac macht dabei die eigentliche Arbeit. Das Tablet zeigt dir nur die Bedienoberfläche. Ist der Mac aus, ist auch Schluss mit der Fernbedienung.
+
+Für den normalen Betrieb brauchst du laut Entwickler kein Konto und keinen Umweg über die Cloud. Für Sachen wie die Wettervorhersage oder Updates geht die App trotzdem ins Internet.
+
+Die kostenlose Version reicht für meine drei Knöpfe aus. Pro ist ein einmaliger Kauf und wird interessant, wenn du zum Beispiel deine eigenen Tastenkürzel oder einen Ablauf aus Apples Kurzbefehle-App auf einen Knopf legen willst.
+
+Ist das jetzt ein Stream Deck aus der Schublade? Nicht ganz. Echte Tasten kann ich ertasten, ohne hinzugucken. Auf dem iPad muss ich schon hinschauen. Dafür kann ich den Mikrofonknopf so groß machen, dass ich ihn selbst um sechs Uhr morgens noch treffe.
+
+Und weil ich die Sache natürlich auch einfach hätte lassen können, hab ich noch einen Rahmen dafür gebaut.
+
+Für mein iPad Air der ersten Generation gibt’s im Artikel einen kleinen Konfigurator. Da kannst du im Browser einstellen, wie dick der Rahmen sein soll, wo das Ladekabel rauskommt und ob du Standfüße möchtest. Das iPad sitzt quer und wird von oben eingeschoben. Der Rahmen ist für genau dieses Modell gedacht.
+
+Aber der Rahmen ist mein Bastelprojekt, keine Voraussetzung. Wenn du dustyPad einfach mal ausprobieren willst, stell das Tablet auf einen Ständer, mach drei Knöpfe drauf und schau, ob du in einer Woche überhaupt noch draufdrückst.
+
+Wenn ja, hat sich das mit der Schublade vielleicht erledigt. Und wenn mein altes iPad am Ende nur die Musik pausiert und mir zeigt, ob mein Mikro an ist, sind das immerhin zwei Aufgaben mehr als vorher.
+
+Und ich hab doch noch was für den Monatsrückblick.
