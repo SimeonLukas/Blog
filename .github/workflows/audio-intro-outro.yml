@@ -1,0 +1,51 @@
+name: Audio Intro/Outro
+
+# Haengt automatisch Cache-Intro (KI-Hinweis) und Outro an neue Blog-Audios.
+# Doppel-Schutz: bearbeitete Dateien tragen den Metadaten-Marker "cache-intro"
+# und werden uebersprungen. Der eigene Commit loest zwar einen weiteren Lauf
+# aus, der findet dann aber nichts mehr zu tun und committet nichts
+# (keine Endlosschleife). Bewusst kein [skip ci], damit der Deploy-Workflow
+# die fertige Audio auch veroeffentlicht.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**/audio.mp3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-intro-outro
+  cancel-in-progress: false
+
+jobs:
+  intro-outro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: ffmpeg installieren
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Intro/Outro an neue Audios haengen
+        run: bash scripts/audio-intro-outro.sh
+
+      - name: Aenderungen committen und pushen
+        run: |
+          if git diff --quiet; then
+            echo "Keine Aenderungen, nichts zu committen."
+            exit 0
+          fi
+          git config user.name "Cache (Muse-Agent)"
+          git config user.email "simeon@staneks.de"
+          git add content
+          git commit -m "Intro/Outro automatisch an neue Blog-Audios angehaengt (KI-Hinweis)"
+          git push
