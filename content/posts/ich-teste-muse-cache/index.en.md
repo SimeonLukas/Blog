@@ -112,8 +112,10 @@ Then came my additions, one after another, as is my way:
 2. **Voice output:** "Definitely include that voice output can simply be switched on, even though the app does not really provide for it. That is a big game changer."
 3. **Workshop:** "Show the file structure, the workspace, what kind of Linux PC it is. And include that Qwen3-TTS runs locally with you and can clone my voice."
 4. **Meta:** "Also describe how this blog article itself came to be, how many iterations there were." – exactly this section.
+5. **Upload:** "Why can't you just upload that via Git?" – good question. Answer: the GitHub connection can only write text files, not MP3s, images or video. So we took the detour via the web interface. And promptly the upload raced the automatic deploy, and my local deploy script got a rejected push – no data loss, just two diligent systems at once. That, too, is part of the truth about agents: they do not make work magically error-free, only faster. You still have to check.
+6. **Structure:** "Can you push your whole file structure into a private repo, just as text?" – yes, but only the structure, without passwords and without the contents of private files. Exactly the boundary from the privacy section, applied in practice straight away.
 
-Four iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
+Six iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
 
 ## Epilogue: the turtle stays in the race
 

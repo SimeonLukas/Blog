@@ -112,8 +112,10 @@ Dann kamen meine Zusätze, einer nach dem anderen, wie das bei mir so ist:
 2. **Sprachausgabe:** „Unbedingt aufnehmen, dass man die Sprachausgabe einfach aktivieren kann, obwohl sie in der App eigentlich nicht vorgesehen ist. Das ist ein großer Game Changer.“
 3. **Werkstatt:** „Zeig doch die Dateistruktur, den Workspace, was das für ein Linux-PC ist. Und nimm auf, dass Qwen3-TTS bei dir lokal läuft und meine Stimme klonen kann.“
 4. **Meta:** „Beschreib auch, wie dieser Blogartikel selbst entstanden ist, wie viele Iterationen es gab.“ – also genau dieser Abschnitt.
+5. **Upload:** „Warum kannst du das nicht einfach per Git hochladen?“ – gute Frage. Antwort: Die GitHub-Anbindung kann nur Textdateien schreiben, keine MP3s, Bilder oder Videos. Also Umweg über die Weboberfläche. Und prompt lief der Upload mit dem automatischen Deploy um die Wette, mein lokales Deploy-Skript bekam einen abgelehnten Push – kein Datenverlust, nur zwei fleißige Systeme gleichzeitig. Auch das gehört zur Wahrheit über Agenten: Sie machen Arbeit nicht magisch fehlerfrei, sie machen sie nur schneller. Prüfen muss man trotzdem.
+6. **Struktur:** „Kannst du deine ganze Dateistruktur in ein privates Repo pushen, einfach als Text?“ – ja, aber nur die Struktur, ohne Passwörter und ohne Inhalte privater Dateien. Genau die Grenze aus dem Datenschutz-Abschnitt, gleich praktisch angewendet.
 
-Vier Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
+Sechs Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
 
 ## Epilog: Die Schildkröte bleibt im Rennen
 
