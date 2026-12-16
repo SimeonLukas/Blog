@@ -1,0 +1,16 @@
+{# Blog-Suche (Zola/elasticlunr). Index wird erst beim ersten Öffnen geladen. #}
+<div id="search-overlay" hidden>
+    <div id="search-backdrop"></div>
+    <div id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <div id="search-head">
+            <span id="search-title">Suche</span>
+            <button id="search-close" type="button" aria-label="Suche schließen">&times;</button>
+        </div>
+        <input id="search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="Artikel suchen …" aria-label="Artikel suchen" aria-controls="search-results">
+        <p id="search-status" aria-live="polite"></p>
+        <ul id="search-results" role="listbox" aria-label="Suchergebnisse"></ul>
+        <p id="search-hint">↑↓ auswählen · Enter öffnen · Esc schließen</p>
+    </div>
+</div>
+<script defer src={{ get_url(path="js/search.js") }}></script>
