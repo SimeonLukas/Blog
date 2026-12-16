@@ -62,6 +62,14 @@ What does such a workplace look like? Surprisingly unspectacular: a Linux VM (x8
 
 There is a file for the working rules, one for the personality, one for name and avatar, one for what the agent may know about its human, and a long-term memory in Markdown. Below that, a workspace with self-installed tools, ongoing projects and its own working instructions. As a Zola fan, I naturally love this: in the end, an AI agent is also just a few well-sorted text files – plus a model that reads them.
 
+If you want the details: the structure is documented as text in my [cache-struktur](https://github.com/SimeonLukas/cache-struktur) repo – it is still private at the moment, so the link leads nowhere for readers until I decide whether to make it public. It contains only the folder tree, file lists and explanations, no passwords and no contents of private files. In short: Markdown files for rules, personality, identity, user and memory on top, and below them the workspace with tools, projects, custom skills and connectors.
+
+### And what about Hermes?
+
+Anyone looking into personal agents quickly comes across the **Hermes Agent** by Nous Research – and recognises a surprising amount: open source, self-hosted on your own hardware or a small server, personality in a `SOUL.md`, memory in `MEMORY.md` and `USER.md`, working rules in `AGENTS.md`, plus skills as reusable instructions. Cache has the same file names and the same pattern: an agent that remembers, builds its own tools and thinks in text files you can read.
+
+The difference is less the pattern than how it is operated. With Hermes you run it yourself: your own machine, your own model or model access, your own responsibility for updates, security and availability – in return, full control and open source. Muse is Meta's managed variant: VM, browser, memory and model come ready-made, you connect your accounts and get going – in return you give up some control and data sovereignty, exactly the concerns further below. Same recipe, different kitchen: one cooks at home, the other goes to a restaurant and watches the chef over his shoulder.
+
 And the toolbox keeps growing: next to Piper TTS for Cache's own voice, **Qwen3-TTS** also runs locally on the VM. With it, Cache can – when I wish – even clone my voice: the large 1.7B model, a reference recording of me, quality over speed. On a CPU without a GPU that takes its time, but the result is astonishingly good. The podcast for this article was made exactly that way: my lines with the cloned voice, Cache's answers with Piper. Two self-installed extensions, one dialogue. It hardly gets more agent than that.
 
 ## Phone agent or VM agent? Both, please
@@ -114,8 +122,9 @@ Then came my additions, one after another, as is my way:
 4. **Meta:** "Also describe how this blog article itself came to be, how many iterations there were." – exactly this section.
 5. **Upload:** "Why can't you just upload that via Git?" – good question. Answer: the GitHub connection can only write text files, not MP3s, images or video. So we took the detour via the web interface. And promptly the upload raced the automatic deploy, and my local deploy script got a rejected push – no data loss, just two diligent systems at once. That, too, is part of the truth about agents: they do not make work magically error-free, only faster. You still have to check.
 6. **Structure:** "Can you push your whole file structure into a private repo, just as text?" – yes, but only the structure, without passwords and without the contents of private files. Exactly the boundary from the privacy section, applied in practice straight away.
+7. **Comparison:** "Link the structure repo and compare Muse fairly with the Hermes Agent." – hence the section further above. The article simply keeps growing as long as I keep sending messages.
 
-Six iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
+Seven iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
 
 ## Epilogue: the turtle stays in the race
 

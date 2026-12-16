@@ -62,6 +62,14 @@ Wie sieht so ein Arbeitsplatz aus? Erstaunlich unspektakulär: eine Linux-VM (x8
 
 Da gibt es eine Datei für die Arbeitsregeln, eine für die Persönlichkeit, eine für Name und Avatar, eine für das, was der Agent über seinen Menschen wissen darf, und ein Langzeitgedächtnis in Markdown. Darunter ein Workspace mit selbst installierten Werkzeugen, laufenden Projekten und eigenen Arbeitsanleitungen. Das gefällt mir als Zola-Fan natürlich: Am Ende ist auch ein KI-Agent nur ein paar gut sortierte Textdateien – plus ein Modell, das sie liest.
 
+Wer es genauer wissen will: Die Struktur liegt als Text in meinem Repo [cache-struktur](https://github.com/SimeonLukas/cache-struktur) – das ist im Moment noch privat, der Link führt für Leser also ins Leere, bis ich entscheide, ob ich es öffentlich mache. Drin stehen nur Ordnerbaum, Dateilisten und Erklärungen, keine Passwörter und keine Inhalte privater Dateien. Im Kern: oben die Markdown-Dateien für Regeln, Persönlichkeit, Identität, Nutzer und Gedächtnis, darunter der Workspace mit Werkzeugen, Projekten, eigenen Skills und Connectoren.
+
+### Und was ist mit Hermes?
+
+Wer sich mit persönlichen Agenten beschäftigt, stolpert schnell über den **Hermes Agent** von Nous Research – und erkennt verblüffend viel wieder: Open Source, selbst gehostet auf eigener Hardware oder einem kleinen Server, Persönlichkeit in einer `SOUL.md`, Gedächtnis in `MEMORY.md` und `USER.md`, Arbeitsregeln in `AGENTS.md`, dazu Skills als wiederverwendbare Anleitungen. Cache hat dieselben Dateinamen und dasselbe Muster: ein Agent, der sich erinnert, sich Werkzeuge baut und in Textdateien denkt, die man lesen kann.
+
+Der Unterschied ist weniger das Muster als die Betriebsform. Hermes betreibt man selbst: eigene Maschine, eigenes Modell beziehungsweise eigener Modellzugang, eigene Verantwortung für Updates, Sicherheit und Erreichbarkeit – dafür volle Kontrolle und Open Source. Muse ist die verwaltete Variante von Meta: VM, Browser, Gedächtnis und Modell kommen fertig eingerichtet, man verbindet seine Konten und legt los – dafür gibt man einen Teil der Kontrolle und der Datenhoheit ab, genau die Bedenken weiter unten. Gleiches Rezept, andere Küche: Der eine kocht selbst, der andere geht ins Restaurant und schaut dem Koch über die Schulter.
+
 Und die Werkzeugkiste wächst: Neben Piper TTS für Caches eigene Stimme läuft dort auch **Qwen3-TTS** lokal auf der VM. Damit kann Cache – wenn ich es wünsche – sogar meine Stimme klonen: großes 1.7B-Modell, eine Referenzaufnahme von mir, Qualität vor Geschwindigkeit. Auf der CPU ohne GPU dauert das seine Zeit, aber das Ergebnis ist verblüffend gut. Der Podcast zu diesem Artikel ist genau so entstanden: meine Zeilen mit geklonter Stimme, Caches Antworten mit Piper. Zwei selbst installierte Erweiterungen, ein Zwiegespräch. Mehr Agent geht kaum.
 
 ## Handy-Agent oder VM-Agent? Beides, bitte
@@ -114,8 +122,9 @@ Dann kamen meine Zusätze, einer nach dem anderen, wie das bei mir so ist:
 4. **Meta:** „Beschreib auch, wie dieser Blogartikel selbst entstanden ist, wie viele Iterationen es gab.“ – also genau dieser Abschnitt.
 5. **Upload:** „Warum kannst du das nicht einfach per Git hochladen?“ – gute Frage. Antwort: Die GitHub-Anbindung kann nur Textdateien schreiben, keine MP3s, Bilder oder Videos. Also Umweg über die Weboberfläche. Und prompt lief der Upload mit dem automatischen Deploy um die Wette, mein lokales Deploy-Skript bekam einen abgelehnten Push – kein Datenverlust, nur zwei fleißige Systeme gleichzeitig. Auch das gehört zur Wahrheit über Agenten: Sie machen Arbeit nicht magisch fehlerfrei, sie machen sie nur schneller. Prüfen muss man trotzdem.
 6. **Struktur:** „Kannst du deine ganze Dateistruktur in ein privates Repo pushen, einfach als Text?“ – ja, aber nur die Struktur, ohne Passwörter und ohne Inhalte privater Dateien. Genau die Grenze aus dem Datenschutz-Abschnitt, gleich praktisch angewendet.
+7. **Vergleich:** „Verlink das Struktur-Repo und vergleiche Muse mal fair mit dem Hermes Agent.“ – also der Abschnitt weiter oben. Der Artikel wächst einfach weiter, solange ich Nachrichten schicke.
 
-Sechs Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
+Sieben Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
 
 ## Epilog: Die Schildkröte bleibt im Rennen
 
