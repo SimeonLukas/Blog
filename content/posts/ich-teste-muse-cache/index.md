@@ -62,7 +62,7 @@ Wie sieht so ein Arbeitsplatz aus? Erstaunlich unspektakulär: eine Linux-VM (x8
 
 Da gibt es eine Datei für die Arbeitsregeln, eine für die Persönlichkeit, eine für Name und Avatar, eine für das, was der Agent über seinen Menschen wissen darf, und ein Langzeitgedächtnis in Markdown. Darunter ein Workspace mit selbst installierten Werkzeugen, laufenden Projekten und eigenen Arbeitsanleitungen. Das gefällt mir als Zola-Fan natürlich: Am Ende ist auch ein KI-Agent nur ein paar gut sortierte Textdateien – plus ein Modell, das sie liest.
 
-Wer es genauer wissen will: Die Struktur liegt als Text in meinem Repo [cache-struktur](https://github.com/SimeonLukas/cache-struktur) – das ist im Moment noch privat, der Link führt für Leser also ins Leere, bis ich entscheide, ob ich es öffentlich mache. Drin stehen nur Ordnerbaum, Dateilisten und Erklärungen, keine Passwörter und keine Inhalte privater Dateien. Im Kern: oben die Markdown-Dateien für Regeln, Persönlichkeit, Identität, Nutzer und Gedächtnis, darunter der Workspace mit Werkzeugen, Projekten, eigenen Skills und Connectoren.
+Wer es genauer wissen will: Die Struktur liegt als Text in meinem Repo [cache-struktur](https://github.com/SimeonLukas/cache-struktur) – öffentlich, jeder kann hineinschauen. Drin stehen nur Ordnerbaum, Dateilisten und Erklärungen, keine Passwörter und keine Inhalte privater Dateien. Im Kern: oben die Markdown-Dateien für Regeln, Persönlichkeit, Identität, Nutzer und Gedächtnis, darunter der Workspace mit Werkzeugen, Projekten, eigenen Skills und Connectoren.
 
 ### Und was ist mit Hermes?
 

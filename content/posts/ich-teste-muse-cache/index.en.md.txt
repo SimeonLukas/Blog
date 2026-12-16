@@ -62,7 +62,7 @@ What does such a workplace look like? Surprisingly unspectacular: a Linux VM (x8
 
 There is a file for the working rules, one for the personality, one for name and avatar, one for what the agent may know about its human, and a long-term memory in Markdown. Below that, a workspace with self-installed tools, ongoing projects and its own working instructions. As a Zola fan, I naturally love this: in the end, an AI agent is also just a few well-sorted text files – plus a model that reads them.
 
-If you want the details: the structure is documented as text in my [cache-struktur](https://github.com/SimeonLukas/cache-struktur) repo – it is still private at the moment, so the link leads nowhere for readers until I decide whether to make it public. It contains only the folder tree, file lists and explanations, no passwords and no contents of private files. In short: Markdown files for rules, personality, identity, user and memory on top, and below them the workspace with tools, projects, custom skills and connectors.
+If you want the details: the structure is documented as text in my [cache-struktur](https://github.com/SimeonLukas/cache-struktur) repo – it is public, anyone can take a look. It contains only the folder tree, file lists and explanations, no passwords and no contents of private files. In short: Markdown files for rules, personality, identity, user and memory on top, and below them the workspace with tools, projects, custom skills and connectors.
 
 ### And what about Hermes?
 
