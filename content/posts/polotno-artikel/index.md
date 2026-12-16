@@ -6,6 +6,7 @@ draft = true
 [taxonomies]
 tags = ["polotno", "webentwicklung", "design", "javascript", "layers"]
 [extra]
+vgwort = "https://vg04.met.vgwort.de/na/f554304671c148fdbc278ac979a4a111"
 comment = true
 +++
 <!-- Entwurf von Cache, angelegt aus der Nextcloud-Aufgabenliste „Webentwicklung“.

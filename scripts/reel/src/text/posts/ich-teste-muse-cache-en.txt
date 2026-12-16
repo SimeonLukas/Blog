@@ -1,0 +1,1 @@
+ A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency. 

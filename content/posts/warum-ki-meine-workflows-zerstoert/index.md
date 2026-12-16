@@ -6,6 +6,7 @@ draft = true
 [taxonomies]
 tags = ["ai", "automation", "ohermes", "workflow", "llm"]
 [extra]
+vgwort = "https://vg09.met.vgwort.de/na/6e4c40186de34c7faee4c0e68c821b95"
 comment = true
 +++
 <!-- Entwurf von Cache, angelegt aus der Nextcloud-Aufgabenliste „Webentwicklung“.

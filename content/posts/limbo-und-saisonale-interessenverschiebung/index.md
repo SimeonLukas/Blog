@@ -6,6 +6,7 @@ draft = true
 [taxonomies]
 tags = ["persoenlich", "jahreszeiten", "limbo", "selbstreflexion"]
 [extra]
+vgwort = "https://vg04.met.vgwort.de/na/74d73633b32c46c681b1309c0ab78d9e"
 comment = true
 +++
 <!-- Entwurf von Cache, angelegt aus der Nextcloud-Aufgabenliste „Webentwicklung“.

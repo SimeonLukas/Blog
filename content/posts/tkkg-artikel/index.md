@@ -6,6 +6,7 @@ draft = true
 [taxonomies]
 tags = ["hoerspiel", "tkkg", "nostalgie", "kindheit"]
 [extra]
+vgwort = "https://vg09.met.vgwort.de/na/9d2f95eb3ef44f0db9f2b615f6ae474f"
 comment = true
 +++
 <!-- Entwurf von Cache, angelegt aus der Nextcloud-Aufgabenliste „Webentwicklung“.

@@ -2,10 +2,10 @@
 title = "Ich teste Muse: Cache, die Schildkröte mit eigenem Computer"
 date = 2026-12-20 12:00:00+01:00
 description = "Ein Chatbot antwortet, ein Agent handelt: Ich teste Muse, einen persönlichen KI-Agenten mit eigener virtueller Maschine, Gedächtnis und Browser – inklusive ehrlicher Bedenken zu Datenschutz, Kontrolle und Abhängigkeit."
-draft = true
 [taxonomies]
-tags = ["ai", "ai-agent", "muse", "automation", "datenschutz", "workflow"]
+tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
 [extra]
+vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 

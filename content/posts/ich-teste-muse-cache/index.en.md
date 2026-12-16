@@ -2,10 +2,10 @@
 title = "Testing Muse: Cache, the Turtle with Its Own Computer"
 date = 2026-12-20 12:00:00+01:00
 description = "A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency."
-draft = true
 [taxonomies]
 tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
 [extra]
+vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 
