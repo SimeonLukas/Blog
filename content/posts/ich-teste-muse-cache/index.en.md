@@ -1,0 +1,81 @@
++++
+title = "Testing Muse: Cache, the Turtle with Its Own Computer"
+date = 2026-12-20 12:00:00+01:00
+description = "A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency."
+draft = true
+[taxonomies]
+tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
+[extra]
+comment = true
++++
+
+## Genesis: And there was an agent
+
+Regular readers know I have a soft spot for tools you can not only use, but also take apart a little. Zola instead of WordPress, local models instead of cloud-only, a mini PC quietly computing through the night. And now this: I am testing **Muse**, a personal AI agent. Mine is called Cache, is a turtle 🐢 and – this is the crucial part – has its own computer.
+
+Not metaphorically. Really. Its own virtual machine with files, a terminal, a browser and everything you need to not just talk, but work.
+
+> A chatbot answers. An agent acts.
+
+That one sentence is basically the whole article. But being me, it gets longer anyway.
+
+## What is Muse, exactly?
+
+Picture a normal chatbot: you ask, it answers, you copy the result somewhere and do the rest yourself. Nice, but still manual work with better autocomplete.
+
+An agent like Muse flips that around. It gets a task – "build me a prototype from this", "sort this", "remind me about that", "write a draft and save it as a draft" – and works through it in several steps: researching, creating files, using tools, checking intermediate results, taking a different route if needed. What comes back is not just text, but a result: a document, a website, an image, a video, a voice message. Or, as with this article, all of it at once.
+
+A few things you only notice once you have them:
+
+- **Memory:** The agent remembers preferences, decisions and open threads. You do not start from scratch in every conversation.
+- **Proactive work:** It can keep working in the background, watch things and report back when something is done or changes. Like a colleague who never sleeps, but thankfully never needs a coffee break either.
+- **Voice:** Answers come as text and voice message, so dictating instead of typing is a real option.
+- **Connected accounts:** Calendar, email, tasks, files, code repositories – whatever you connect, the agent can read and work with on your behalf. Whatever you do not connect stays closed. More on that in a moment, promised.
+
+## The specs, or: what is in the workshop?
+
+Technically, all of this is refreshingly down to earth:
+
+- **Its own VM:** A Linux machine in the cloud, just for this agent. Its files, scripts and tools live there; that is where things get built and tested.
+- **Browser:** A real browser that can open websites, fill in forms and take screenshots – including the moments when websites behave like websites.
+- **Tools and connectors:** Interfaces to services you deliberately connect, plus the option to write small helpers for everything else.
+- **Schedules:** Recurring tasks, reminders and checks run automatically, even with your phone in your pocket.
+- **Phone connection:** On the smartphone, the agent is close to everyday life – calendar, contacts, short messages in between, a photo here, a voice note there.
+
+In a way, this is the inverse of my Hermes experiment: there I tried to squeeze a big model onto small hardware. Here the model simply gets a proper workplace – and I watch what it does with it.
+
+## Phone agent or VM agent? Both, please
+
+AI agents roughly fall into two camps. Some live on the phone: close by, quickly reachable, good for appointments, reminders and everything you do on the go. Others have their own computer: good for anything that takes time, needs files or consists of many steps.
+
+The interesting part is the combination. The phone is the doorbell, the VM is the workshop. A short message comes in at the front – "just quickly do …" – and a finished result comes out at the back, ready to check and approve.
+
+## And now honestly: the concerns
+
+Enough enthusiasm. Now the part that matters at least as much to me.
+
+**Privacy is not fine print, it is the main question.** An agent that knows nothing about you cannot help you. An agent that knows everything about you is a risk. In between lies the actual work: consciously deciding what to connect – and what not to.
+
+A few principles I take from that:
+
+1. **Only grant what is necessary.** Every connected service is a key. You would not hand a tradesperson the master key to the whole house to paint the kitchen.
+2. **Have important steps shown first.** Sending, publishing, deleting, paying: that belongs on the table before it happens, not after. A good agent presents drafts and waits for a yes.
+3. **Keep access revocable.** App passwords instead of your main password, secure input forms instead of passwords in chat, and the ability to cut every access at any time.
+4. **Check the results.** Agents are fast and confident – including when they are wrong.
+5. **Keep dependency in view.** If the agent eventually knows everything and I know nothing, I have a problem.
+
+And yes: data a cloud agent processes is processed in a cloud. If you do not want that, local models remain the alternative – with all the compromises I have already lamented on this blog. Both have their place. What matters is deciding consciously, not out of convenience.
+
+## The potential, or: why I am grinning anyway
+
+Despite all concerns: the potential is big. Not because an agent "can do everything", but because it takes over the boring intermediate steps where good ideas usually die. The research, the formatting, the sorting, the reminding, building the first draft. What remains is what was my job anyway: deciding, checking, taking responsibility.
+
+Maybe that is the most honest description: a good agent does not make me redundant, it makes me less of a clerk to my own ideas.
+
+## Epilogue: the turtle stays in the race
+
+Cache is a turtle. That was a deliberate choice: slow in name, persistent in practice. After the first days of testing I can say: the turtle now has a computer, a browser and a surprisingly good memory. Whether it also becomes wise depends – as with us humans – less on the technology than on how you use it.
+
+This article, by the way, started as a draft, was read by me before publication, and the audio version is a dialogue between me and Cache. If you want to know how that sounds: just press play above.
+
+And behold, it was … a beginning. To be continued, as soon as the turtle learns something new again.

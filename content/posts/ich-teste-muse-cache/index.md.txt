@@ -1,0 +1,81 @@
++++
+title = "Ich teste Muse: Cache, die Schildkröte mit eigenem Computer"
+date = 2026-12-20 12:00:00+01:00
+description = "Ein Chatbot antwortet, ein Agent handelt: Ich teste Muse, einen persönlichen KI-Agenten mit eigener virtueller Maschine, Gedächtnis und Browser – inklusive ehrlicher Bedenken zu Datenschutz, Kontrolle und Abhängigkeit."
+draft = true
+[taxonomies]
+tags = ["ai", "ai-agent", "muse", "automation", "datenschutz", "workflow"]
+[extra]
+comment = true
++++
+
+## Genesis: Und es ward ein Agent
+
+Wer hier öfter liest, weiß: Ich habe eine Schwäche für Werkzeuge, die man nicht nur benutzen, sondern auch ein bisschen auseinandernehmen kann. Zola statt WordPress, lokale Modelle statt nur Cloud, ein Mini-PC, der nachts leise vor sich hin rechnet. Und jetzt also das: Ich teste **Muse**, einen persönlichen KI-Agenten. Meiner heißt Cache, ist eine Schildkröte 🐢 und hat – das ist der entscheidende Punkt – einen eigenen Computer.
+
+Nicht metaphorisch. Wirklich. Eine eigene virtuelle Maschine mit Dateien, Terminal, Browser und allem, was man so braucht, um nicht nur zu reden, sondern zu arbeiten.
+
+> Ein Chatbot antwortet. Ein Agent handelt.
+
+Dieser eine Satz ist eigentlich der ganze Artikel. Aber weil ich nun mal ich bin, wird er trotzdem länger.
+
+## Was ist Muse überhaupt?
+
+Stell dir einen normalen Chatbot vor: Du fragst, er antwortet, du kopierst das Ergebnis irgendwohin und machst den Rest selbst. Das ist nett, aber es bleibt Handarbeit mit besserer Autovervollständigung.
+
+Ein Agent wie Muse dreht das um. Er bekommt eine Aufgabe – „bau mir daraus einen Prototyp“, „sortiere das“, „erinnere mich daran“, „schreib einen Entwurf und leg ihn als Entwurf ab“ – und arbeitet sie in mehreren Schritten ab: recherchieren, Dateien anlegen, Werkzeuge benutzen, Zwischenergebnisse prüfen, notfalls einen anderen Weg nehmen. Am Ende kommt nicht nur Text zurück, sondern ein Ergebnis: ein Dokument, eine Webseite, ein Bild, ein Video, eine Sprachnachricht. Oder, wie bei diesem Artikel, gleich alles zusammen.
+
+Dazu kommen ein paar Dinge, die man erst merkt, wenn man sie hat:
+
+- **Gedächtnis:** Der Agent merkt sich Vorlieben, Entscheidungen und offene Fäden. Man muss nicht bei jedem Gespräch von vorne anfangen.
+- **Proaktive Arbeit:** Er kann im Hintergrund weiterarbeiten, Dinge beobachten und sich melden, wenn etwas fertig ist oder sich ändert. Wie ein Kollege, der nie schläft, aber zum Glück auch keine Kaffeepause braucht.
+- **Sprache:** Antworten kommen als Text und Sprachnachricht. Man kann also auch mal diktieren statt tippen – was bei meinen Sprachnachrichten mit ihren kreativen Worterfindungen („Jason“ statt JSON) eine eigene Form von Geduldstraining für beide Seiten ist.
+- **Verbundene Konten:** Kalender, E-Mail, Aufgaben, Dateien, Code-Repositories – was man verbindet, kann der Agent im eigenen Auftrag lesen und bearbeiten. Was man nicht verbindet, bleibt zu. Dazu gleich mehr, versprochen.
+
+## Die Spezifikationen, oder: Was steht in der Werkstatt?
+
+Technisch ist das Ganze erstaunlich bodenständig:
+
+- **Eigene VM:** Ein Linux-Rechner in der Cloud, nur für diesen Agenten. Dort liegen seine Dateien, Skripte und Werkzeuge, dort laufen Programme, dort wird gebaut und getestet.
+- **Browser:** Ein echter Browser, der Webseiten öffnen, Formulare ausfüllen und Screenshots machen kann – inklusive der Momente, in denen Webseiten sich benehmen wie Webseiten eben.
+- **Werkzeuge und Connectoren:** Schnittstellen zu Diensten, die man bewusst verbindet, plus die Möglichkeit, sich für den Rest eigene kleine Helfer zu schreiben.
+- **Zeitpläne:** Wiederkehrende Aufgaben, Erinnerungen und Checks laufen automatisch, auch wenn das Handy in der Tasche steckt.
+- **Handy-Anbindung:** Am Smartphone ist der Agent nah am Alltag – Kalender, Kontakte, kurze Nachrichten zwischendurch, ein Foto hier, eine Sprachnachricht da.
+
+Das ist, wenn man so will, die Umkehrung meines Hermes-Experiments: Dort habe ich versucht, ein großes Modell auf kleine Hardware zu quetschen. Hier bekommt das Modell einfach einen ordentlichen Arbeitsplatz – und ich schaue zu, was es damit anstellt.
+
+## Handy-Agent oder VM-Agent? Beides, bitte
+
+Man kann KI-Agenten grob in zwei Lager teilen. Die einen leben auf dem Handy: nah dran, schnell erreichbar, gut für Termine, Erinnerungen und alles, was man unterwegs erledigt. Die anderen haben einen eigenen Rechner: gut für alles, was dauert, Dateien braucht oder aus vielen Schritten besteht.
+
+Das Spannende ist die Kombination. Das Handy ist die Türklingel, die VM ist die Werkstatt. Vorne kommt eine kurze Nachricht rein – „mach mal eben …“ –, hinten wird daraus ein fertiges Ergebnis, das man nur noch prüfen und freigeben muss. Wer schon einmal versucht hat, auf dem Handy eine Webseite zu bauen oder ein Video zu schneiden, weiß, warum diese Arbeitsteilung keine schlechte Idee ist.
+
+## Und jetzt ehrlich: die Bedenken
+
+So, genug Begeisterung. Jetzt der Teil, der mir mindestens genauso wichtig ist.
+
+**Datenschutz ist kein Kleingedrucktes, sondern die Hauptfrage.** Ein Agent, der nichts über dich weiß, kann dir auch nicht helfen. Ein Agent, der alles über dich weiß, ist ein Risiko. Dazwischen liegt die eigentliche Arbeit: bewusst entscheiden, was man verbindet – und was nicht.
+
+Ein paar Grundsätze, die ich für mich daraus ableite:
+
+1. **Nur freigeben, was nötig ist.** Jeder verbundene Dienst ist ein Schlüssel. Man gibt einem Handwerker ja auch nicht den Generalschlüssel fürs ganze Haus, wenn er nur die Küche streichen soll.
+2. **Wichtige Schritte vorher zeigen lassen.** Senden, veröffentlichen, löschen, bezahlen: Das gehört auf den Tisch, bevor es passiert, nicht danach. Ein guter Agent legt Entwürfe vor und wartet auf ein Ja.
+3. **Zugänge widerrufbar halten.** App-Passwörter statt Hauptpasswort, sichere Eingabemasken statt Passwörter im Chat, und die Möglichkeit, jeden Zugang jederzeit wieder zu kappen.
+4. **Ergebnisse prüfen.** Agenten sind schnell und selbstbewusst – auch dann, wenn sie falsch liegen. Wer ungeprüft übernimmt, was die Maschine gebaut hat, hat keinen Assistenten, sondern einen Zufallsgenerator mit guter Rechtschreibung.
+5. **Abhängigkeit im Blick behalten.** Wenn der Agent irgendwann alles weiß und ich nichts mehr, habe ich ein Problem. Dokumentieren, was er tut, und die eigenen Daten so ablegen, dass man sie auch ohne ihn wiederfindet, ist keine Paranoia, sondern Handwerk.
+
+Und ja: Man muss sich klarmachen, dass Daten, die ein Cloud-Agent verarbeitet, eben in einer Cloud verarbeitet werden. Wer das nicht will, bleibt bei lokalen Modellen – mit allen Kompromissen, die ich hier im Blog schon ausführlich beweint habe. Beides hat seinen Platz. Entscheidend ist, dass man die Entscheidung bewusst trifft und nicht aus Bequemlichkeit.
+
+## Das Potenzial, oder: Warum ich trotzdem grinse
+
+Trotz aller Bedenken: Das Potenzial ist groß. Nicht, weil ein Agent „alles kann“, sondern weil er die langweiligen Zwischenschritte übernimmt, an denen gute Ideen sonst sterben. Die Recherche, das Formatieren, das Sortieren, das Erinnern, das Bauen des ersten Entwurfs. Übrig bleibt das, was ohnehin meine Aufgabe ist: entscheiden, prüfen, verantworten.
+
+Vielleicht ist das die ehrlichste Beschreibung: Ein guter Agent macht mich nicht überflüssig, er macht mich weniger zum Sachbearbeiter meiner eigenen Ideen.
+
+## Epilog: Die Schildkröte bleibt im Rennen
+
+Cache ist eine Schildkröte. Das war eine bewusste Entscheidung: langsam im Namen, beharrlich in der Sache. Nach den ersten Tagen Test kann ich sagen: Die Schildkröte hat jetzt einen Computer, einen Browser und ein erstaunlich gutes Gedächtnis. Ob sie damit auch weise wird, hängt – wie bei uns Menschen – weniger von der Technik ab als davon, wie man sie einsetzt.
+
+Dieser Artikel ist übrigens als Entwurf entstanden, wurde von mir gelesen, bevor er veröffentlicht wurde, und die Audio-Version ist ein Zwiegespräch zwischen mir und Cache. Wer wissen will, wie sich das anhört: einfach oben auf Play drücken.
+
+Und siehe, es war … ein Anfang. Fortsetzung folgt, sobald die Schildkröte wieder etwas Neues gelernt hat.
