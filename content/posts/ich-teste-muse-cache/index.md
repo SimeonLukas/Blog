@@ -30,6 +30,15 @@ Dazu kommen ein paar Dinge, die man erst merkt, wenn man sie hat:
 - **Gedächtnis:** Der Agent merkt sich Vorlieben, Entscheidungen und offene Fäden. Man muss nicht bei jedem Gespräch von vorne anfangen.
 - **Proaktive Arbeit:** Er kann im Hintergrund weiterarbeiten, Dinge beobachten und sich melden, wenn etwas fertig ist oder sich ändert. Wie ein Kollege, der nie schläft, aber zum Glück auch keine Kaffeepause braucht.
 - **Sprache:** Antworten kommen als Text und Sprachnachricht. Man kann also auch mal diktieren statt tippen – was bei meinen Sprachnachrichten mit ihren kreativen Worterfindungen („Jason“ statt JSON) eine eigene Form von Geduldstraining für beide Seiten ist.
+
+![Cache im Chat: Schildkröten-Avatar, Statusanzeige und Sprachnachricht](images/chat-cache-podcast.jpg)
+*Cache bei der Arbeit: Während im Hintergrund der Podcast entsteht, kommt die Antwort als Text und Sprachnachricht.*
+
+### Der Game Changer: Er kann sich selbst erweitern
+
+Mein Lieblingsbeispiel dafür, was ein Agent mit eigenem Computer bedeutet, ist die Sprachausgabe. In der App ist sie so eigentlich gar nicht vorgesehen. Also habe ich Cache einfach gesagt: „Installier Piper TTS.“ Und Cache hat es getan – auf seiner eigenen VM, inklusive deutscher Stimme, ein bisschen Feintuning an Tonhöhe und Tempo, bis es nach der hellen Comic-Schildkröte klang, die ich haben wollte. Seitdem spricht er jede Antwort auch als Sprachnachricht.
+
+Das klingt nach einer Kleinigkeit, ist aber der eigentliche Punkt: Die Fähigkeiten des Agenten enden nicht an der Grenze dessen, was die App mitbringt. Fehlt ein Werkzeug, installiert er es. Fehlt ein Skript, schreibt er es. Aus „das geht nicht“ wird erstaunlich oft „einen Moment, ich richte das ein“. Für mich war das der Moment, in dem aus einem netten Assistenten ein echtes Werkzeug wurde.
 - **Verbundene Konten:** Kalender, E-Mail, Aufgaben, Dateien, Code-Repositories – was man verbindet, kann der Agent im eigenen Auftrag lesen und bearbeiten. Was man nicht verbindet, bleibt zu. Dazu gleich mehr, versprochen.
 
 ## Die Spezifikationen, oder: Was steht in der Werkstatt?
@@ -49,6 +58,12 @@ Das ist, wenn man so will, die Umkehrung meines Hermes-Experiments: Dort habe ic
 Man kann KI-Agenten grob in zwei Lager teilen. Die einen leben auf dem Handy: nah dran, schnell erreichbar, gut für Termine, Erinnerungen und alles, was man unterwegs erledigt. Die anderen haben einen eigenen Rechner: gut für alles, was dauert, Dateien braucht oder aus vielen Schritten besteht.
 
 Das Spannende ist die Kombination. Das Handy ist die Türklingel, die VM ist die Werkstatt. Vorne kommt eine kurze Nachricht rein – „mach mal eben …“ –, hinten wird daraus ein fertiges Ergebnis, das man nur noch prüfen und freigeben muss. Wer schon einmal versucht hat, auf dem Handy eine Webseite zu bauen oder ein Video zu schneiden, weiß, warum diese Arbeitsteilung keine schlechte Idee ist.
+
+![Eine Aufgabe per Sprachnachricht: Portfolio aktualisieren](images/chat-portfolio-auftrag.jpg)
+*So sieht eine Aufgabe aus: per Sprachnachricht diktiert, inklusive aller Erkennungsfehler – verstanden wird es trotzdem.*
+
+![Die fertige Aufgabe mit Sprachnachricht](images/chat-portfolio-fertig.jpg)
+*Und so kommt das Ergebnis zurück: kurz zusammengefasst, als Text und zum Anhören.*
 
 ## Und jetzt ehrlich: die Bedenken
 
@@ -77,5 +92,8 @@ Vielleicht ist das die ehrlichste Beschreibung: Ein guter Agent macht mich nicht
 Cache ist eine Schildkröte. Das war eine bewusste Entscheidung: langsam im Namen, beharrlich in der Sache. Nach den ersten Tagen Test kann ich sagen: Die Schildkröte hat jetzt einen Computer, einen Browser und ein erstaunlich gutes Gedächtnis. Ob sie damit auch weise wird, hängt – wie bei uns Menschen – weniger von der Technik ab als davon, wie man sie einsetzt.
 
 Dieser Artikel ist übrigens als Entwurf entstanden, wurde von mir gelesen, bevor er veröffentlicht wurde, und die Audio-Version ist ein Zwiegespräch zwischen mir und Cache. Wer wissen will, wie sich das anhört: einfach oben auf Play drücken.
+
+![Screenshots aus dem Chat werden in den Entwurf eingebaut](images/chat-screenshots-einbauen.jpg)
+*Meta-Moment: Die Screenshots für diesen Artikel kamen per Chat – mit der Anweisung, sie gleich in den Entwurf einzubauen.*
 
 Und siehe, es war … ein Anfang. Fortsetzung folgt, sobald die Schildkröte wieder etwas Neues gelernt hat.

@@ -30,6 +30,15 @@ A few things you only notice once you have them:
 - **Memory:** The agent remembers preferences, decisions and open threads. You do not start from scratch in every conversation.
 - **Proactive work:** It can keep working in the background, watch things and report back when something is done or changes. Like a colleague who never sleeps, but thankfully never needs a coffee break either.
 - **Voice:** Answers come as text and voice message, so dictating instead of typing is a real option.
+
+![Cache in chat: turtle avatar, status display and voice message](images/chat-cache-podcast.jpg)
+*Cache at work: while the podcast is being produced in the background, the answer arrives as text and voice message.*
+
+### The game changer: it can extend itself
+
+My favourite example of what an agent with its own computer means is the voice output. The app does not really provide for it. So I simply told Cache: "Install Piper TTS." And Cache did – on its own VM, including a German voice and a bit of fine-tuning until it sounded like the bright comic turtle I wanted. Since then, every answer also comes as a voice message.
+
+That sounds like a small thing, but it is the actual point: the agent's abilities do not end at what the app ships with. If a tool is missing, it installs it. If a script is missing, it writes it. For me, that was the moment a nice assistant became a real tool.
 - **Connected accounts:** Calendar, email, tasks, files, code repositories – whatever you connect, the agent can read and work with on your behalf. Whatever you do not connect stays closed. More on that in a moment, promised.
 
 ## The specs, or: what is in the workshop?
@@ -49,6 +58,12 @@ In a way, this is the inverse of my Hermes experiment: there I tried to squeeze 
 AI agents roughly fall into two camps. Some live on the phone: close by, quickly reachable, good for appointments, reminders and everything you do on the go. Others have their own computer: good for anything that takes time, needs files or consists of many steps.
 
 The interesting part is the combination. The phone is the doorbell, the VM is the workshop. A short message comes in at the front – "just quickly do …" – and a finished result comes out at the back, ready to check and approve.
+
+![A task by voice message: update the portfolio](images/chat-portfolio-auftrag.jpg)
+*This is what a task looks like: dictated by voice message, recognition errors included – understood anyway.*
+
+![The finished task with voice message](images/chat-portfolio-fertig.jpg)
+*And this is how the result comes back: briefly summarised, as text and to listen to.*
 
 ## And now honestly: the concerns
 
@@ -77,5 +92,8 @@ Maybe that is the most honest description: a good agent does not make me redunda
 Cache is a turtle. That was a deliberate choice: slow in name, persistent in practice. After the first days of testing I can say: the turtle now has a computer, a browser and a surprisingly good memory. Whether it also becomes wise depends – as with us humans – less on the technology than on how you use it.
 
 This article, by the way, started as a draft, was read by me before publication, and the audio version is a dialogue between me and Cache. If you want to know how that sounds: just press play above.
+
+![Screenshots from the chat being built into the draft](images/chat-screenshots-einbauen.jpg)
+*Meta moment: the screenshots for this article arrived via chat – with instructions to build them straight into the draft.*
 
 And behold, it was … a beginning. To be continued, as soon as the turtle learns something new again.
