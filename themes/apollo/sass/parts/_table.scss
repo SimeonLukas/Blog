@@ -1,6 +1,11 @@
 table {
   border-spacing: 0;
   border-collapse: collapse;
+  /* Wide tables scroll horizontally instead of widening the page */
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table th {
@@ -12,4 +17,10 @@ table th {
 table td {
   padding: 6px 13px;
   border: 1px solid #dfe2e5;
+}
+
+/* Code-block line-number tables keep their normal table layout */
+pre code table {
+  display: table;
+  overflow-x: visible;
 }
