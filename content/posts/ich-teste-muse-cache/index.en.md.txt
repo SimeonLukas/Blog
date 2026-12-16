@@ -53,6 +53,17 @@ Technically, all of this is refreshingly down to earth:
 
 In a way, this is the inverse of my Hermes experiment: there I tried to squeeze a big model onto small hardware. Here the model simply gets a proper workplace – and I watch what it does with it.
 
+### A look inside the workshop
+
+What does such a workplace look like? Surprisingly unspectacular: a Linux VM (x86_64) with 4 CPU cores, about 7.8 GB of RAM and roughly 150 GB of disk. No GPU – which you notice at the latest when a large speech model has to compute on the CPU. In return, everything is neatly organised in files you can read, check and, if needed, edit by hand:
+
+![Terminal: VM specs and Cache's generic workspace structure](images/workspace-terminal.jpg)
+*The turtle's workplace: modest hardware, clear structure. Only the generic framework is shown, no private content.*
+
+There is a file for the working rules, one for the personality, one for name and avatar, one for what the agent may know about its human, and a long-term memory in Markdown. Below that, a workspace with self-installed tools, ongoing projects and its own working instructions. As a Zola fan, I naturally love this: in the end, an AI agent is also just a few well-sorted text files – plus a model that reads them.
+
+And the toolbox keeps growing: next to Piper TTS for Cache's own voice, **Qwen3-TTS** also runs locally on the VM. With it, Cache can – when I wish – even clone my voice: the large 1.7B model, a reference recording of me, quality over speed. On a CPU without a GPU that takes its time, but the result is astonishingly good. The podcast for this article was made exactly that way: my lines with the cloned voice, Cache's answers with Piper. Two self-installed extensions, one dialogue. It hardly gets more agent than that.
+
 ## Phone agent or VM agent? Both, please
 
 AI agents roughly fall into two camps. Some live on the phone: close by, quickly reachable, good for appointments, reminders and everything you do on the go. Others have their own computer: good for anything that takes time, needs files or consists of many steps.

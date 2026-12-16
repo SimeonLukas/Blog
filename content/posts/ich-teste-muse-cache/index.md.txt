@@ -53,6 +53,17 @@ Technisch ist das Ganze erstaunlich bodenständig:
 
 Das ist, wenn man so will, die Umkehrung meines Hermes-Experiments: Dort habe ich versucht, ein großes Modell auf kleine Hardware zu quetschen. Hier bekommt das Modell einfach einen ordentlichen Arbeitsplatz – und ich schaue zu, was es damit anstellt.
 
+### Ein Blick in die Werkstatt
+
+Wie sieht so ein Arbeitsplatz aus? Erstaunlich unspektakulär: eine Linux-VM (x86_64) mit 4 CPU-Kernen, rund 7,8 GB RAM und etwa 150 GB Platte. Keine GPU – was man spätestens dann merkt, wenn ein großes Sprachmodell auf der CPU rechnen muss. Dafür ist alles schön ordentlich in Dateien organisiert, die man lesen, prüfen und notfalls auch von Hand ändern kann:
+
+![Terminal: VM-Eckdaten und generische Workspace-Struktur von Cache](images/workspace-terminal.jpg)
+*Der Arbeitsplatz der Schildkröte: bescheidene Hardware, klare Struktur. Gezeigt ist nur das generische Gerüst, keine privaten Inhalte.*
+
+Da gibt es eine Datei für die Arbeitsregeln, eine für die Persönlichkeit, eine für Name und Avatar, eine für das, was der Agent über seinen Menschen wissen darf, und ein Langzeitgedächtnis in Markdown. Darunter ein Workspace mit selbst installierten Werkzeugen, laufenden Projekten und eigenen Arbeitsanleitungen. Das gefällt mir als Zola-Fan natürlich: Am Ende ist auch ein KI-Agent nur ein paar gut sortierte Textdateien – plus ein Modell, das sie liest.
+
+Und die Werkzeugkiste wächst: Neben Piper TTS für Caches eigene Stimme läuft dort auch **Qwen3-TTS** lokal auf der VM. Damit kann Cache – wenn ich es wünsche – sogar meine Stimme klonen: großes 1.7B-Modell, eine Referenzaufnahme von mir, Qualität vor Geschwindigkeit. Auf der CPU ohne GPU dauert das seine Zeit, aber das Ergebnis ist verblüffend gut. Der Podcast zu diesem Artikel ist genau so entstanden: meine Zeilen mit geklonter Stimme, Caches Antworten mit Piper. Zwei selbst installierte Erweiterungen, ein Zwiegespräch. Mehr Agent geht kaum.
+
 ## Handy-Agent oder VM-Agent? Beides, bitte
 
 Man kann KI-Agenten grob in zwei Lager teilen. Die einen leben auf dem Handy: nah dran, schnell erreichbar, gut für Termine, Erinnerungen und alles, was man unterwegs erledigt. Die anderen haben einen eigenen Rechner: gut für alles, was dauert, Dateien braucht oder aus vielen Schritten besteht.
