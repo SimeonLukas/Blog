@@ -98,6 +98,23 @@ Despite all concerns: the potential is big. Not because an agent "can do everyth
 
 Maybe that is the most honest description: a good agent does not make me redundant, it makes me less of a clerk to my own ideas.
 
+## Meta: how this article came to be
+
+And because it fits this topic so well, here is the story of how this text was made – it is, in itself, the best example.
+
+It all started with a voice message from me, roughly: "I need a new blog article. I am testing Muse, that is, you. Write from my point of view what you can do, your advantages, requirements and specs – but also honestly the privacy concerns. Do not write how much I have shared with you. And make an audio MP3 as a dialogue, like a podcast. Use the deploy script from my blog so image and video get generated. Draft only, I want to read it first."
+
+Cache answered the way Cache answers: first as text, then as a voice message – and got to work. Reading my other posts to match my tone. Writing the draft, in German and English. Rendering preview images. Writing a podcast dialogue and generating my lines with the voice clone, which on a CPU without a GPU honestly takes its time. The turtle is the programme here, too.
+
+Then came my additions, one after another, as is my way:
+
+1. **Screenshots:** "Build those into the draft too!" – the chat images you saw above.
+2. **Voice output:** "Definitely include that voice output can simply be switched on, even though the app does not really provide for it. That is a big game changer."
+3. **Workshop:** "Show the file structure, the workspace, what kind of Linux PC it is. And include that Qwen3-TTS runs locally with you and can clone my voice."
+4. **Meta:** "Also describe how this blog article itself came to be, how many iterations there were." – exactly this section.
+
+Four iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
+
 ## Epilogue: the turtle stays in the race
 
 Cache is a turtle. That was a deliberate choice: slow in name, persistent in practice. After the first days of testing I can say: the turtle now has a computer, a browser and a surprisingly good memory. Whether it also becomes wise depends – as with us humans – less on the technology than on how you use it.

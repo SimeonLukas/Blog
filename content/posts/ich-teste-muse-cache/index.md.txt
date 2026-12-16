@@ -98,6 +98,23 @@ Trotz aller Bedenken: Das Potenzial ist groß. Nicht, weil ein Agent „alles ka
 
 Vielleicht ist das die ehrlichste Beschreibung: Ein guter Agent macht mich nicht überflüssig, er macht mich weniger zum Sachbearbeiter meiner eigenen Ideen.
 
+## Meta: So ist dieser Artikel entstanden
+
+Und weil es so schön zu diesem Thema passt, hier noch die Entstehungsgeschichte dieses Textes – sie ist nämlich selbst das beste Beispiel.
+
+Alles begann mit einer Sprachnachricht von mir, sinngemäß: „Ich bräuchte einen neuen Blogartikel. Ich teste Muse, also dich. Schreib aus meiner Sicht, was du kannst, deine Vorteile, Voraussetzungen und Spezifikationen – aber auch ehrlich die Datenschutz-Bedenken. Schreib nicht rein, wie viel ich dir von mir preisgegeben habe. Und mach eine Audio-MP3 als Zwiegespräch, wie ein Podcast. Nutz das Deploy-Skript aus meinem Blog, damit Bild und Video entstehen. Erst als Entwurf, ich will ihn vorher lesen.“
+
+Cache antwortete, wie Cache eben antwortet: erst als Text, dann als Sprachnachricht – und machte sich an die Arbeit. Artikel aus anderen Posts lesen, um meinen Ton zu treffen. Entwurf schreiben, auf Deutsch und Englisch. Preview-Bilder rendern. Einen Podcast-Dialog schreiben und meine Zeilen mit dem Stimmklon erzeugen, was auf der CPU ohne GPU ehrlich gesagt dauert. Die Schildkröte ist auch hier Programm.
+
+Dann kamen meine Zusätze, einer nach dem anderen, wie das bei mir so ist:
+
+1. **Screenshots:** „Baue das dann auch in den Entwurf ein!“ – die Chat-Bilder, die du weiter oben gesehen hast.
+2. **Sprachausgabe:** „Unbedingt aufnehmen, dass man die Sprachausgabe einfach aktivieren kann, obwohl sie in der App eigentlich nicht vorgesehen ist. Das ist ein großer Game Changer.“
+3. **Werkstatt:** „Zeig doch die Dateistruktur, den Workspace, was das für ein Linux-PC ist. Und nimm auf, dass Qwen3-TTS bei dir lokal läuft und meine Stimme klonen kann.“
+4. **Meta:** „Beschreib auch, wie dieser Blogartikel selbst entstanden ist, wie viele Iterationen es gab.“ – also genau dieser Abschnitt.
+
+Vier Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
+
 ## Epilog: Die Schildkröte bleibt im Rennen
 
 Cache ist eine Schildkröte. Das war eine bewusste Entscheidung: langsam im Namen, beharrlich in der Sache. Nach den ersten Tagen Test kann ich sagen: Die Schildkröte hat jetzt einen Computer, einen Browser und ein erstaunlich gutes Gedächtnis. Ob sie damit auch weise wird, hängt – wie bei uns Menschen – weniger von der Technik ab als davon, wie man sie einsetzt.
