@@ -10,7 +10,7 @@ vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 
-> **Updated 17 Dec 2026:** Cache can now be triggered via a text file – almost without using any tokens. How the hack works is explained below in the new section "Update: A doorbell for the turtle".
+> **Updated 17 Dec 2026:** Cache can now be triggered via a text file – almost without using any tokens. How the hack works is explained below in the new section "Update: A doorbell for the turtle". Later that same evening, 25 pre-authorised codes were added, including an email trigger – see "Update 2: Codes instead of free-form commands".
 
 ## Genesis: And there was an agent
 
@@ -184,11 +184,49 @@ fi
 wake "cache-bit counter changed" "{\"bit\":$bit,\"previous\":$prev}"
 ```
 
-The actual task is not in that public text file – that file is just the doorbell. The task itself lives in a non-public file in my Nextcloud that nobody else can access. Cache reads it when it wakes up, empties it afterwards so nothing runs twice, and gets to work. Doorbell outside, letter inside. That separation matters to me for privacy: the only public part is a meaningless counter; the content stays private.
+The actual task is not in that public text file – that file is just the doorbell. The task itself lives in a non-public text file on my server that cannot be fetched from outside. Cache reads it when it wakes up, empties it afterwards so nothing runs twice, and gets to work. Doorbell outside, letter inside. That separation matters to me for privacy: the only public part is a meaningless counter; the content stays private.
 
 And what was the first task sent this way? "Create a trigger via n8n that lets you control my Squeezebox." Said and done: Cache built itself an n8n workflow to control my Squeezeboxes – play, pause, volume, favourites, individual rooms. Shortly afterwards, 3 Doors Down was playing in the study on request, then white noise again, and a spoken message from Cache played only in the kitchen while the other rooms carried on undisturbed.
 
 That, for me, is the real point of this update: an agent that only wakes up when there is something to do, and that builds its own interfaces into my world – from webhook to music box. The turtle has a doorbell now. And it hears remarkably well.
+
+## Update 2: Codes instead of free-form commands
+
+Later that evening came the security question – and it is a fair one: if Cache simply executed free-form text from a file whenever it woke up, anyone who got hold of that file could slip commands to the turtle. That is exactly why free-form text from files and emails runs into a security check: outside content is not an instruction from me.
+
+The solution is not a trick to bypass that check, but an allowlist: the file now only contains `CODE:<number>`, for example `CODE:6`. What the number means is something I defined and authorised beforehand, here in the chat. A small script empties the file and reports only the code number, never any free-form content. Cache then runs exactly the pre-approved, read-only task. New codes are only added when I confirm them in the chat.
+
+There are currently 25 codes:
+
+| Code | Task |
+|---|---|
+| 1 | Ping/test |
+| 2 | Report Squeezebox status |
+| 3 | Check DHL parcel status |
+| 4 | Report open Nextcloud tasks |
+| 5 | Create the daily overview |
+| 6 | Check BMS emails to bms@staneks.de, with a draft reply |
+| 7 | Check the status of GMS Oberammergau |
+| 8 | Report new emails in the Strato mailbox |
+| 9 | Report new Gmail messages (without newsletters) |
+| 10 | Report open Kimai times |
+| 11 / 12 | Report today's / tomorrow's calendar |
+| 13 | Report the weather for Oberammergau |
+| 14 | Report new Paperless documents |
+| 15 | Report server status (read-only) |
+| 16 | Report blog drafts |
+| 17 / 19 / 20 / 21 | Nextcloud tasks: work / family / web development / personal |
+| 18 | Employer/work: report known appointments and reminders |
+| 22 | Report website-client status |
+| 23 | Report the New Year's Eve walk status |
+| 24 | Squeezebox status of all rooms |
+| 25 | Report all open items |
+
+All codes are deliberately read-only and reporting-only: nothing is sent, changed or deleted. Playing music, for example, is not among them – that would need extra authorisation.
+
+Then it became really practical: an n8n workflow with an email trigger (IMAP) watches my mailbox. When an email arrives for bms@staneks.de – the address for the school website – n8n automatically writes `CODE:6` into the task file and increments the cache bit. The hook wakes Cache, and Cache reports the new email to me, including a draft reply. Still, nothing is sent without my yes.
+
+The test that evening worked: I sent a test email to bms@staneks.de, and shortly afterwards Cache reported back with the result. Doorbell, code, turtle – in that order. And security stays where it belongs: the instruction does not come from the email, but from my pre-authorised list.
 
 ## Epilogue: the turtle stays in the race
 

@@ -10,7 +10,7 @@ vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 
-> **Update 17.12.2026:** Cache lässt sich jetzt per Textdatei triggern – fast ohne Tokens. Wie der Hack funktioniert, steht unten im neuen Abschnitt „Update: Die Türklingel für die Schildkröte“.
+> **Update 17.12.2026:** Cache lässt sich jetzt per Textdatei triggern – fast ohne Tokens. Wie der Hack funktioniert, steht unten im neuen Abschnitt „Update: Die Türklingel für die Schildkröte“. Später am selben Abend kamen noch 25 vorab autorisierte Codes dazu, inklusive E-Mail-Trigger – siehe „Update 2: Codes statt freier Befehle“.
 
 ## Genesis: Und es ward ein Agent
 
@@ -184,11 +184,49 @@ fi
 wake "cache-bit counter changed" "{\"bit\":$bit,\"previous\":$prev}"
 ```
 
-Die eigentliche Aufgabe steht dabei nicht in der öffentlichen Textdatei – die ist nur die Türklingel. Die Aufgabe selbst liegt in einer nicht öffentlichen Datei in meiner Nextcloud, auf die sonst niemand Zugriff hat. Cache liest sie beim Aufwachen, leert sie danach wieder, damit nichts doppelt läuft, und macht sich an die Arbeit. Klingel draußen, Brief drinnen. Datenschutztechnisch ist mir genau diese Trennung wichtig: Öffentlich ist nur ein bedeutungsloser Zähler, der Inhalt bleibt privat.
+Die eigentliche Aufgabe steht dabei nicht in der öffentlichen Textdatei – die ist nur die Türklingel. Die Aufgabe selbst liegt in einer nicht öffentlichen Textdatei auf meinem Server, die von außen nicht abrufbar ist. Cache liest sie beim Aufwachen, leert sie danach wieder, damit nichts doppelt läuft, und macht sich an die Arbeit. Klingel draußen, Brief drinnen. Datenschutztechnisch ist mir genau diese Trennung wichtig: Öffentlich ist nur ein bedeutungsloser Zähler, der Inhalt bleibt privat.
 
 Und was war die erste Aufgabe über diesen Weg? „Erstelle für dich einen Trigger per n8n, der es dir erlaubt, meine Squeezebox zu steuern.“ Gesagt, getan: Cache hat sich einen n8n-Workflow gebaut, über den er meine Squeezeboxen steuern kann – Play, Pause, Lautstärke, Favoriten, einzelne Räume. Kurz darauf lief auf Zuruf „3 Doors Down“ im Arbeitszimmer, danach wieder weißes Rauschen, und eine gesprochene Nachricht von Cache nur in der Küche, während die anderen Räume ungestört weiterliefen.
 
 Das ist für mich der eigentliche Punkt dieses Updates: Ein Agent, der nur dann aufwacht, wenn es etwas zu tun gibt, und der sich die Schnittstellen zu meiner Welt selbst baut – vom Webhook bis zur Musikbox. Die Schildkröte hat jetzt eine Türklingel. Und sie hört erstaunlich gut.
+
+## Update 2: Codes statt freier Befehle
+
+Am selben Abend kam noch die Sicherheitsfrage dazu – und sie ist berechtigt: Wenn Cache beim Aufwachen einfach freien Text aus einer Datei ausführen würde, könnte im Prinzip jeder, der an diese Datei kommt, der Schildkröte Befehle unterschieben. Genau deshalb bleibt freier Text aus Dateien und E-Mails an einer Sicherheitsprüfung hängen: Außeninhalt ist kein Befehl von mir.
+
+Die Lösung ist kein Trick zum Umgehen, sondern eine Allowlist: In der Datei steht nur noch `CODE:<Nummer>`, zum Beispiel `CODE:6`. Was die Nummer bedeutet, habe ich vorher hier im Chat festgelegt und autorisiert. Ein kleines Skript leert die Datei und meldet nur die Code-Nummer, niemals freien Inhalt. Cache führt dann genau die vorab freigegebene, nur lesende Aufgabe aus. Neue Codes kommen nur dazu, wenn ich sie im Chat bestätige.
+
+Aktuell sind es 25 Codes:
+
+| Code | Aufgabe |
+|---|---|
+| 1 | Ping/Test |
+| 2 | Squeezebox-Status melden |
+| 3 | DHL-Sendungsstatus prüfen |
+| 4 | Offene Nextcloud-Aufgaben melden |
+| 5 | Tagesüberblick erstellen |
+| 6 | BMS-Mails an bms@staneks.de prüfen, mit Antwortentwurf |
+| 7 | Stand GMS Oberammergau prüfen |
+| 8 | Neue Mails im Strato-Postfach melden |
+| 9 | Neue Gmail-Mails melden (ohne Newsletter) |
+| 10 | Offene Kimai-Zeiten melden |
+| 11 / 12 | Kalender heute / morgen melden |
+| 13 | Wetter Oberammergau melden |
+| 14 | Neue Paperless-Dokumente melden |
+| 15 | Server-Status melden (nur lesend) |
+| 16 | Blog-Entwürfe melden |
+| 17 / 19 / 20 / 21 | Nextcloud-Aufgaben Arbeit / Familie / Webentwicklung / Persönlich |
+| 18 | Dienstgeber/Arbeit: bekannte Termine und Erinnerungen melden |
+| 22 | Website-Kunden-Stand melden |
+| 23 | Silvesterspaziergang-Stand melden |
+| 24 | Squeezebox-Status aller Räume |
+| 25 | Offene Punkte gesamt melden |
+
+Alle Codes sind bewusst nur lesend und meldend: nichts senden, nichts ändern, nichts löschen. Musik abspielen ist zum Beispiel nicht dabei – dafür bräuchte es eine Extra-Autorisierung.
+
+Und dann wurde es richtig praktisch: Ein n8n-Workflow mit E-Mail-Trigger (IMAP) beobachtet mein Postfach. Kommt eine Mail an bms@staneks.de – die Adresse für die Schul-Homepage –, schreibt n8n automatisch `CODE:6` in die Aufgabendatei und zählt das Cache-Bit hoch. Der Hook weckt Cache, und Cache meldet mir die neue Mail samt Antwortentwurf. Gesendet wird trotzdem nichts ohne mein Ja.
+
+Der Test am Abend hat funktioniert: Testmail an bms@staneks.de geschickt, kurz darauf meldete sich Cache mit dem Ergebnis. Türklingel, Code, Schildkröte – in dieser Reihenfolge. Und die Sicherheit bleibt, wo sie hingehört: Der Befehl kommt nicht aus der Mail, sondern aus meiner vorab autorisierten Liste.
 
 ## Epilog: Die Schildkröte bleibt im Rennen
 
