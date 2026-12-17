@@ -1,6 +1,7 @@
 +++
 title = "Testing Muse: Cache, the Turtle with Its Own Computer"
 date = 2026-12-16 12:00:00+01:00
+updated = 2026-12-17
 description = "A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency."
 [taxonomies]
 tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
@@ -8,6 +9,8 @@ tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
 vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
+
+> **Updated 17 Dec 2026:** Cache can now be triggered via a text file – almost without using any tokens. How the hack works is explained below in the new section "Update: A doorbell for the turtle".
 
 ## Genesis: And there was an agent
 
@@ -125,6 +128,18 @@ Then came my additions, one after another, as is my way:
 7. **Comparison:** "Link the structure repo and compare Muse fairly with the Hermes Agent." – hence the section further above. The article simply keeps growing as long as I keep sending messages.
 
 Seven iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.
+
+## Update: A doorbell for the turtle
+
+One day after publishing, the next hack arrived, and honestly it is one of my favourites so far: I can now trigger Cache from the outside without it having to stay awake and burn tokens the whole time.
+
+Here is how it works: a small hook on Cache's side polls a tiny text file every five seconds – just a number, a counter. The script runs without a language model, so it uses no tokens. If the number stays the same, nothing happens. Nobody wakes up. When an n8n webhook on my server increments the number, the hook notices the change and only then wakes Cache up.
+
+The actual task is not in that public text file – that file is just the doorbell. The task itself lives in a non-public file in my Nextcloud that nobody else can access. Cache reads it when it wakes up, empties it afterwards so nothing runs twice, and gets to work. Doorbell outside, letter inside. That separation matters to me for privacy: the only public part is a meaningless counter; the content stays private.
+
+And what was the first task sent this way? "Create a trigger via n8n that lets you control my Squeezebox." Said and done: Cache built itself an n8n workflow to control my Squeezeboxes – play, pause, volume, favourites, individual rooms. Shortly afterwards, 3 Doors Down was playing in the study on request, then white noise again, and a spoken message from Cache played only in the kitchen while the other rooms carried on undisturbed.
+
+That, for me, is the real point of this update: an agent that only wakes up when there is something to do, and that builds its own interfaces into my world – from webhook to music box. The turtle has a doorbell now. And it hears remarkably well.
 
 ## Epilogue: the turtle stays in the race
 

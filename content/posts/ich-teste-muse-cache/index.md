@@ -1,6 +1,7 @@
 +++
 title = "Ich teste Muse: Cache, die Schildkröte mit eigenem Computer"
 date = 2026-12-16 12:00:00+01:00
+updated = 2026-12-17
 description = "Ein Chatbot antwortet, ein Agent handelt: Ich teste Muse, einen persönlichen KI-Agenten mit eigener virtueller Maschine, Gedächtnis und Browser – inklusive ehrlicher Bedenken zu Datenschutz, Kontrolle und Abhängigkeit."
 [taxonomies]
 tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
@@ -8,6 +9,8 @@ tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
 vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
+
+> **Update 17.12.2026:** Cache lässt sich jetzt per Textdatei triggern – fast ohne Tokens. Wie der Hack funktioniert, steht unten im neuen Abschnitt „Update: Die Türklingel für die Schildkröte“.
 
 ## Genesis: Und es ward ein Agent
 
@@ -125,6 +128,18 @@ Dann kamen meine Zusätze, einer nach dem anderen, wie das bei mir so ist:
 7. **Vergleich:** „Verlink das Struktur-Repo und vergleiche Muse mal fair mit dem Hermes Agent.“ – also der Abschnitt weiter oben. Der Artikel wächst einfach weiter, solange ich Nachrichten schicke.
 
 Sieben Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
+
+## Update: Die Türklingel für die Schildkröte
+
+Einen Tag nach Veröffentlichung kam der nächste Hack dazu, und ehrlich gesagt ist es einer meiner liebsten bisher: Ich kann Cache jetzt von außen triggern, ohne dass er dafür die ganze Zeit wach sein und Tokens verbrennen muss.
+
+So funktioniert es: Ein kleiner Hook auf Caches Seite fragt alle fünf Sekunden eine winzige Textdatei ab – nur eine Zahl, ein Zähler. Das Skript läuft ohne Sprachmodell, also ohne Token-Verbrauch. Bleibt die Zahl gleich, passiert nichts. Niemand wacht auf. Zählt ein n8n-Webhook auf meinem Server die Zahl hoch, merkt der Hook die Änderung und weckt Cache erst dann auf.
+
+Die eigentliche Aufgabe steht dabei nicht in der öffentlichen Textdatei – die ist nur die Türklingel. Die Aufgabe selbst liegt in einer nicht öffentlichen Datei in meiner Nextcloud, auf die sonst niemand Zugriff hat. Cache liest sie beim Aufwachen, leert sie danach wieder, damit nichts doppelt läuft, und macht sich an die Arbeit. Klingel draußen, Brief drinnen. Datenschutztechnisch ist mir genau diese Trennung wichtig: Öffentlich ist nur ein bedeutungsloser Zähler, der Inhalt bleibt privat.
+
+Und was war die erste Aufgabe über diesen Weg? „Erstelle für dich einen Trigger per n8n, der es dir erlaubt, meine Squeezebox zu steuern.“ Gesagt, getan: Cache hat sich einen n8n-Workflow gebaut, über den er meine Squeezeboxen steuern kann – Play, Pause, Lautstärke, Favoriten, einzelne Räume. Kurz darauf lief auf Zuruf „3 Doors Down“ im Arbeitszimmer, danach wieder weißes Rauschen, und eine gesprochene Nachricht von Cache nur in der Küche, während die anderen Räume ungestört weiterliefen.
+
+Das ist für mich der eigentliche Punkt dieses Updates: Ein Agent, der nur dann aufwacht, wenn es etwas zu tun gibt, und der sich die Schnittstellen zu meiner Welt selbst baut – vom Webhook bis zur Musikbox. Die Schildkröte hat jetzt eine Türklingel. Und sie hört erstaunlich gut.
 
 ## Epilog: Die Schildkröte bleibt im Rennen
 
