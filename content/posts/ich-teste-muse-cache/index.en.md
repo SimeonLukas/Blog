@@ -135,6 +135,55 @@ One day after publishing, the next hack arrived, and honestly it is one of my fa
 
 Here is how it works: a small hook on Cache's side polls a tiny text file every five seconds – just a number, a counter. The script runs without a language model, so it uses no tokens. If the number stays the same, nothing happens. Nobody wakes up. When an n8n webhook on my server increments the number, the hook notices the change and only then wakes Cache up.
 
+The whole thing is a small Bash script – that is all it takes:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+source "$HATCH_HOOK_RUNTIME"
+
+state_dir="$HOME/hooks/state"
+state_file="$state_dir/cache-bit-trigger.txt"
+mkdir -p "$state_dir"
+
+if ! bit="$(curl --fail --silent --show-error --max-time 10 "https://auto.staneks.de/cache-bit.txt" 2>/dev/null)"; then
+  log "fetch_failed" '{"url":"https://auto.staneks.de/cache-bit.txt"}'
+  silent "status endpoint not reachable yet" '{}'
+  exit 0
+fi
+
+bit="$(printf '%s' "$bit" | tr -d '[:space:]')"
+
+if ! printf '%s' "$bit" | grep -Eq '^[0-9]+$'; then
+  log "invalid_bit" '{"reason":"not a plain counter"}'
+  silent "invalid counter value" '{}'
+  exit 0
+fi
+
+prev=""
+if [ -f "$state_file" ]; then
+  prev="$(tr -d '[:space:]' < "$state_file")"
+fi
+
+if [ -z "$prev" ]; then
+  if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+    printf '%s' "$bit" > "$state_file"
+  fi
+  silent "baseline stored" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "$bit" = "$prev" ]; then
+  silent "unchanged" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+  printf '%s' "$bit" > "$state_file"
+fi
+wake "cache-bit counter changed" "{\"bit\":$bit,\"previous\":$prev}"
+```
+
 The actual task is not in that public text file – that file is just the doorbell. The task itself lives in a non-public file in my Nextcloud that nobody else can access. Cache reads it when it wakes up, empties it afterwards so nothing runs twice, and gets to work. Doorbell outside, letter inside. That separation matters to me for privacy: the only public part is a meaningless counter; the content stays private.
 
 And what was the first task sent this way? "Create a trigger via n8n that lets you control my Squeezebox." Said and done: Cache built itself an n8n workflow to control my Squeezeboxes – play, pause, volume, favourites, individual rooms. Shortly afterwards, 3 Doors Down was playing in the study on request, then white noise again, and a spoken message from Cache played only in the kitchen while the other rooms carried on undisturbed.

@@ -135,6 +135,55 @@ Einen Tag nach Veröffentlichung kam der nächste Hack dazu, und ehrlich gesagt 
 
 So funktioniert es: Ein kleiner Hook auf Caches Seite fragt alle fünf Sekunden eine winzige Textdatei ab – nur eine Zahl, ein Zähler. Das Skript läuft ohne Sprachmodell, also ohne Token-Verbrauch. Bleibt die Zahl gleich, passiert nichts. Niemand wacht auf. Zählt ein n8n-Webhook auf meinem Server die Zahl hoch, merkt der Hook die Änderung und weckt Cache erst dann auf.
 
+Das ganze Skript ist ein kleines Bash-Skript – mehr braucht es nicht:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+source "$HATCH_HOOK_RUNTIME"
+
+state_dir="$HOME/hooks/state"
+state_file="$state_dir/cache-bit-trigger.txt"
+mkdir -p "$state_dir"
+
+if ! bit="$(curl --fail --silent --show-error --max-time 10 "https://auto.staneks.de/cache-bit.txt" 2>/dev/null)"; then
+  log "fetch_failed" '{"url":"https://auto.staneks.de/cache-bit.txt"}'
+  silent "status endpoint not reachable yet" '{}'
+  exit 0
+fi
+
+bit="$(printf '%s' "$bit" | tr -d '[:space:]')"
+
+if ! printf '%s' "$bit" | grep -Eq '^[0-9]+$'; then
+  log "invalid_bit" '{"reason":"not a plain counter"}'
+  silent "invalid counter value" '{}'
+  exit 0
+fi
+
+prev=""
+if [ -f "$state_file" ]; then
+  prev="$(tr -d '[:space:]' < "$state_file")"
+fi
+
+if [ -z "$prev" ]; then
+  if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+    printf '%s' "$bit" > "$state_file"
+  fi
+  silent "baseline stored" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "$bit" = "$prev" ]; then
+  silent "unchanged" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+  printf '%s' "$bit" > "$state_file"
+fi
+wake "cache-bit counter changed" "{\"bit\":$bit,\"previous\":$prev}"
+```
+
 Die eigentliche Aufgabe steht dabei nicht in der öffentlichen Textdatei – die ist nur die Türklingel. Die Aufgabe selbst liegt in einer nicht öffentlichen Datei in meiner Nextcloud, auf die sonst niemand Zugriff hat. Cache liest sie beim Aufwachen, leert sie danach wieder, damit nichts doppelt läuft, und macht sich an die Arbeit. Klingel draußen, Brief drinnen. Datenschutztechnisch ist mir genau diese Trennung wichtig: Öffentlich ist nur ein bedeutungsloser Zähler, der Inhalt bleibt privat.
 
 Und was war die erste Aufgabe über diesen Weg? „Erstelle für dich einen Trigger per n8n, der es dir erlaubt, meine Squeezebox zu steuern.“ Gesagt, getan: Cache hat sich einen n8n-Workflow gebaut, über den er meine Squeezeboxen steuern kann – Play, Pause, Lautstärke, Favoriten, einzelne Räume. Kurz darauf lief auf Zuruf „3 Doors Down“ im Arbeitszimmer, danach wieder weißes Rauschen, und eine gesprochene Nachricht von Cache nur in der Küche, während die anderen Räume ungestört weiterliefen.

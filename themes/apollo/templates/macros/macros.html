@@ -14,6 +14,15 @@
     </main>
 {% endmacro %}
 
+{% macro updated_badge(page) %}
+    {%- if page.updated %}
+    <span class="updated-badge" title="{% if page.lang == "de" %}Dieser Artikel wurde aktualisiert{% else %}This post was updated{% endif %}">
+        <span class="updated-badge-dot" aria-hidden="true"></span>
+        {%- if page.lang == "de" %}Aktualisiert am {{ page.updated | date(format="%d.%m.%Y") }}{% else %}Updated on {{ page.updated | date(format="%b %d, %Y") }}{% endif -%}
+    </span>
+    {%- endif %}
+{% endmacro updated_badge %}
+
 {% macro list_posts(pages) %}
 <ul>
     {%- for page in pages %}
@@ -29,6 +38,7 @@
                     {% if page.draft %}
                     <span class="draft-label">DRAFT</span>
                     {% endif %}
+                    {{ post_macros::updated_badge(page=page) }}
                 </h2>
 
                 <div class="meta">
@@ -109,6 +119,10 @@
             {#<h1 class="title">{{ page.title }}</h1>#}
             {{ post_macros::page_header(title=page.title) }}
         </div>
+        {% if page.updated %}
+        <p class="updated-badge-row">{{ post_macros::updated_badge(page=page) }}</p>
+        {% endif %}
+
         {{ page.description | safe }}
 
         {% if page.extra.tldr %}
@@ -167,9 +181,7 @@
             <span class="date-label-posted">:: Posted on </span><time>{{ page.date | date(format="%Y-%m-%d") }}</time>
         {% endif %}
 
-        {% if page.updated %}
-        <span class="date-label-updated">:: Updated on </span><time>{{ page.updated | date(format="%Y-%m-%d") }}</time>
-        {% endif %}
+        {{ post_macros::updated_badge(page=page) }}
 
         {% if page.extra.read_time %}
             :: <time>{{ page.reading_time }}</time> Min Read
