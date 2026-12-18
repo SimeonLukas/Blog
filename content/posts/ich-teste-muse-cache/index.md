@@ -196,31 +196,7 @@ Am selben Abend kam noch die Sicherheitsfrage dazu – und sie ist berechtigt: W
 
 Die Lösung ist kein Trick zum Umgehen, sondern eine Allowlist: In der Datei steht nur noch `CODE:<Nummer>`, zum Beispiel `CODE:6`. Was die Nummer bedeutet, habe ich vorher hier im Chat festgelegt und autorisiert. Ein kleines Skript leert die Datei und meldet nur die Code-Nummer, niemals freien Inhalt. Cache führt dann genau die vorab freigegebene, nur lesende Aufgabe aus. Neue Codes kommen nur dazu, wenn ich sie im Chat bestätige.
 
-Aktuell sind es 25 Codes:
-
-| Code | Aufgabe |
-|---|---|
-| 1 | Ping/Test |
-| 2 | Squeezebox-Status melden |
-| 3 | DHL-Sendungsstatus prüfen |
-| 4 | Offene Nextcloud-Aufgaben melden |
-| 5 | Tagesüberblick erstellen |
-| 6 | BMS-Mails an bms@staneks.de prüfen, mit Antwortentwurf |
-| 7 | Stand GMS Oberammergau prüfen |
-| 8 | Neue Mails im Strato-Postfach melden |
-| 9 | Neue Gmail-Mails melden (ohne Newsletter) |
-| 10 | Offene Kimai-Zeiten melden |
-| 11 / 12 | Kalender heute / morgen melden |
-| 13 | Wetter Oberammergau melden |
-| 14 | Neue Paperless-Dokumente melden |
-| 15 | Server-Status melden (nur lesend) |
-| 16 | Blog-Entwürfe melden |
-| 17 / 19 / 20 / 21 | Nextcloud-Aufgaben Arbeit / Familie / Webentwicklung / Persönlich |
-| 18 | Dienstgeber/Arbeit: bekannte Termine und Erinnerungen melden |
-| 22 | Website-Kunden-Stand melden |
-| 23 | Silvesterspaziergang-Stand melden |
-| 24 | Squeezebox-Status aller Räume |
-| 25 | Offene Punkte gesamt melden |
+Welche Codes es gibt und was sie bedeuten, bleibt privat – die Liste gehört nicht in einen öffentlichen Artikel.
 
 Alle Codes sind bewusst nur lesend und meldend: nichts senden, nichts ändern, nichts löschen. Musik abspielen ist zum Beispiel nicht dabei – dafür bräuchte es eine Extra-Autorisierung.
 

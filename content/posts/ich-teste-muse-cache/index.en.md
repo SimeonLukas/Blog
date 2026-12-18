@@ -196,31 +196,7 @@ Later that evening came the security question – and it is a fair one: if Cache
 
 The solution is not a trick to bypass that check, but an allowlist: the file now only contains `CODE:<number>`, for example `CODE:6`. What the number means is something I defined and authorised beforehand, here in the chat. A small script empties the file and reports only the code number, never any free-form content. Cache then runs exactly the pre-approved, read-only task. New codes are only added when I confirm them in the chat.
 
-There are currently 25 codes:
-
-| Code | Task |
-|---|---|
-| 1 | Ping/test |
-| 2 | Report Squeezebox status |
-| 3 | Check DHL parcel status |
-| 4 | Report open Nextcloud tasks |
-| 5 | Create the daily overview |
-| 6 | Check BMS emails to bms@staneks.de, with a draft reply |
-| 7 | Check the status of GMS Oberammergau |
-| 8 | Report new emails in the Strato mailbox |
-| 9 | Report new Gmail messages (without newsletters) |
-| 10 | Report open Kimai times |
-| 11 / 12 | Report today's / tomorrow's calendar |
-| 13 | Report the weather for Oberammergau |
-| 14 | Report new Paperless documents |
-| 15 | Report server status (read-only) |
-| 16 | Report blog drafts |
-| 17 / 19 / 20 / 21 | Nextcloud tasks: work / family / web development / personal |
-| 18 | Employer/work: report known appointments and reminders |
-| 22 | Report website-client status |
-| 23 | Report the New Year's Eve walk status |
-| 24 | Squeezebox status of all rooms |
-| 25 | Report all open items |
+Which codes exist and what they mean stays private – that list does not belong in a public article.
 
 All codes are deliberately read-only and reporting-only: nothing is sent, changed or deleted. Playing music, for example, is not among them – that would need extra authorisation.
 
