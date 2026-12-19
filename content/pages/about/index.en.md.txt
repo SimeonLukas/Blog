@@ -5,7 +5,10 @@ description = "freier Hobbyist mit Freude an spannenden und individuellen Projek
 date="2024-11-20"
 +++
 
-# Simeon Stanek
+<div style="display:flex;align-items:center;gap:1rem;margin:1.5rem 0 1.25rem;">
+<img src="/logo-simeon-stanek.svg" alt="Simeon Stanek logo: turquoise code brackets" width="76" height="76" style="width:76px;height:76px;margin:0;flex:0 0 auto;border:1px solid rgba(20,184,166,.35);border-radius:15px;box-shadow:0 4px 18px rgba(13,27,38,.18);">
+<h1 style="margin:0;">Simeon Stanek</h1>
+</div>
 
 Driven by a passion for creating unique digital experiences, I'm a freelance hobbyist specializing in web development, app development, programming, and more. I love taking on custom projects and bringing ideas to life. 
 My interests include:

@@ -4,7 +4,10 @@ template = "page.html"
 description = "freier Hobbyist mit Freude an spannenden und individuellen Projekten in Webentwicklung, Appentwicklung, Programmiering, und mehr."
 date="2024-11-20"
 +++
-# Simeon Stanek
+<div style="display:flex;align-items:center;gap:1rem;margin:1.5rem 0 1.25rem;">
+<img src="/logo-simeon-stanek.svg" alt="Logo von Simeon Stanek: türkise Code-Klammern" width="76" height="76" style="width:76px;height:76px;margin:0;flex:0 0 auto;border:1px solid rgba(20,184,166,.35);border-radius:15px;box-shadow:0 4px 18px rgba(13,27,38,.18);">
+<h1 style="margin:0;">Simeon Stanek</h1>
+</div>
 
 Ich bin beruflich Seelsorger und ein leidenschaftlicher Hobbyist mit Freude an spannenden und individuellen Projekten in Webentwicklung, Appentwicklung, Programmiering, und mehr. Außerdem gestalte ich Webseiten, Webanwendungen und Apps auf Anfrage.  
 Meine Interessen umfassen:

@@ -1,6 +1,7 @@
 +++
 title = "Ich teste Muse: Cache, die Schildkröte mit eigenem Computer"
-date = 2026-12-20 12:00:00+01:00
+date = 2026-12-16 12:00:00+01:00
+updated = 2026-12-17
 description = "Ein Chatbot antwortet, ein Agent handelt: Ich teste Muse, einen persönlichen KI-Agenten mit eigener virtueller Maschine, Gedächtnis und Browser – inklusive ehrlicher Bedenken zu Datenschutz, Kontrolle und Abhängigkeit."
 [taxonomies]
 tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
@@ -8,6 +9,8 @@ tags = ["ai", "ai-agent", "muse", "automation", "privacy", "workflow"]
 vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
+
+> **Update 17.12.2026:** Cache lässt sich jetzt per Textdatei triggern – fast ohne Tokens. Wie der Hack funktioniert, steht unten im neuen Abschnitt „Update: Die Türklingel für die Schildkröte“. Später am selben Abend kamen noch 25 vorab autorisierte Codes dazu, inklusive E-Mail-Trigger – siehe „Update 2: Codes statt freier Befehle“.
 
 ## Genesis: Und es ward ein Agent
 
@@ -125,6 +128,81 @@ Dann kamen meine Zusätze, einer nach dem anderen, wie das bei mir so ist:
 7. **Vergleich:** „Verlink das Struktur-Repo und vergleiche Muse mal fair mit dem Hermes Agent.“ – also der Abschnitt weiter oben. Der Artikel wächst einfach weiter, solange ich Nachrichten schicke.
 
 Sieben Iterationen nach dem ersten Auftrag, jede davon eine kurze Nachricht von mir, jede davon von Cache in den Entwurf eingearbeitet, ohne dass ich eine Datei angefasst hätte. Das ist, wenn man so will, der ganze Artikel in klein: Ich entscheide und korrigiere, der Agent baut und sortiert. Und am Ende lese ich den Entwurf, bevor irgendetwas veröffentlicht wird – so, wie es sich gehört.
+
+## Update: Die Türklingel für die Schildkröte
+
+Einen Tag nach Veröffentlichung kam der nächste Hack dazu, und ehrlich gesagt ist es einer meiner liebsten bisher: Ich kann Cache jetzt von außen triggern, ohne dass er dafür die ganze Zeit wach sein und Tokens verbrennen muss.
+
+So funktioniert es: Ein kleiner Hook auf Caches Seite fragt alle fünf Sekunden eine winzige Textdatei ab – nur eine Zahl, ein Zähler. Das Skript läuft ohne Sprachmodell, also ohne Token-Verbrauch. Bleibt die Zahl gleich, passiert nichts. Niemand wacht auf. Zählt ein n8n-Webhook auf meinem Server die Zahl hoch, merkt der Hook die Änderung und weckt Cache erst dann auf.
+
+Das ganze Skript ist ein kleines Bash-Skript – mehr braucht es nicht:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+source "$HATCH_HOOK_RUNTIME"
+
+state_dir="$HOME/hooks/state"
+state_file="$state_dir/cache-bit-trigger.txt"
+mkdir -p "$state_dir"
+
+if ! bit="$(curl --fail --silent --show-error --max-time 10 "https://auto.staneks.de/cache-bit.txt" 2>/dev/null)"; then
+  log "fetch_failed" '{"url":"https://auto.staneks.de/cache-bit.txt"}'
+  silent "status endpoint not reachable yet" '{}'
+  exit 0
+fi
+
+bit="$(printf '%s' "$bit" | tr -d '[:space:]')"
+
+if ! printf '%s' "$bit" | grep -Eq '^[0-9]+$'; then
+  log "invalid_bit" '{"reason":"not a plain counter"}'
+  silent "invalid counter value" '{}'
+  exit 0
+fi
+
+prev=""
+if [ -f "$state_file" ]; then
+  prev="$(tr -d '[:space:]' < "$state_file")"
+fi
+
+if [ -z "$prev" ]; then
+  if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+    printf '%s' "$bit" > "$state_file"
+  fi
+  silent "baseline stored" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "$bit" = "$prev" ]; then
+  silent "unchanged" "{\"bit\":$bit}"
+  exit 0
+fi
+
+if [ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]; then
+  printf '%s' "$bit" > "$state_file"
+fi
+wake "cache-bit counter changed" "{\"bit\":$bit,\"previous\":$prev}"
+```
+
+Die eigentliche Aufgabe steht dabei nicht in der öffentlichen Textdatei – die ist nur die Türklingel. Die Aufgabe selbst liegt in einer nicht öffentlichen Textdatei auf meinem Server, die von außen nicht abrufbar ist. Cache liest sie beim Aufwachen, leert sie danach wieder, damit nichts doppelt läuft, und macht sich an die Arbeit. Klingel draußen, Brief drinnen. Datenschutztechnisch ist mir genau diese Trennung wichtig: Öffentlich ist nur ein bedeutungsloser Zähler, der Inhalt bleibt privat.
+
+Und was war die erste Aufgabe über diesen Weg? „Erstelle für dich einen Trigger per n8n, der es dir erlaubt, meine Squeezebox zu steuern.“ Gesagt, getan: Cache hat sich einen n8n-Workflow gebaut, über den er meine Squeezeboxen steuern kann – Play, Pause, Lautstärke, Favoriten, einzelne Räume. Kurz darauf lief auf Zuruf „3 Doors Down“ im Arbeitszimmer, danach wieder weißes Rauschen, und eine gesprochene Nachricht von Cache nur in der Küche, während die anderen Räume ungestört weiterliefen.
+
+Das ist für mich der eigentliche Punkt dieses Updates: Ein Agent, der nur dann aufwacht, wenn es etwas zu tun gibt, und der sich die Schnittstellen zu meiner Welt selbst baut – vom Webhook bis zur Musikbox. Die Schildkröte hat jetzt eine Türklingel. Und sie hört erstaunlich gut.
+
+## Update 2: Codes statt freier Befehle
+
+Am selben Abend kam noch die Sicherheitsfrage dazu – und sie ist berechtigt: Wenn Cache beim Aufwachen einfach freien Text aus einer Datei ausführen würde, könnte im Prinzip jeder, der an diese Datei kommt, der Schildkröte Befehle unterschieben. Genau deshalb bleibt freier Text aus Dateien und E-Mails an einer Sicherheitsprüfung hängen: Außeninhalt ist kein Befehl von mir.
+
+Die Lösung ist kein Trick zum Umgehen, sondern eine Allowlist: In der Datei steht nur noch `CODE:<Nummer>`, zum Beispiel `CODE:6`. Was die Nummer bedeutet, habe ich vorher hier im Chat festgelegt und autorisiert. Ein kleines Skript leert die Datei und meldet nur die Code-Nummer, niemals freien Inhalt. Cache führt dann genau die vorab freigegebene, nur lesende Aufgabe aus. Neue Codes kommen nur dazu, wenn ich sie im Chat bestätige.
+
+Welche Codes es gibt und was sie bedeuten, bleibt privat – die Liste gehört nicht in einen öffentlichen Artikel.
+
+Alle Codes sind bewusst nur lesend und meldend: nichts senden, nichts ändern, nichts löschen. Musik abspielen ist zum Beispiel nicht dabei – dafür bräuchte es eine Extra-Autorisierung.
+
+Und dann wurde es richtig praktisch: Ein n8n-Workflow mit E-Mail-Trigger (IMAP) beobachtet mein Postfach. Kommt eine Mail an bms@staneks.de – die Adresse für die Schul-Homepage –, schreibt n8n automatisch `CODE:6` in die Aufgabendatei und zählt das Cache-Bit hoch. Der Hook weckt Cache, und Cache meldet mir die neue Mail samt Antwortentwurf. Gesendet wird trotzdem nichts ohne mein Ja.
+
+Der Test am Abend hat funktioniert: Testmail an bms@staneks.de geschickt, kurz darauf meldete sich Cache mit dem Ergebnis. Türklingel, Code, Schildkröte – in dieser Reihenfolge. Und die Sicherheit bleibt, wo sie hingehört: Der Befehl kommt nicht aus der Mail, sondern aus meiner vorab autorisierten Liste.
 
 ## Epilog: Die Schildkröte bleibt im Rennen
 
