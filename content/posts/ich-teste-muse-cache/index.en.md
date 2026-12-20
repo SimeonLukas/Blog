@@ -10,6 +10,8 @@ vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 
+> **Advertisement / invitation:** If you would like to try Muse yourself, you can use my referral code **`QAUVBN`** – please redeem it within **48 hours**. To me, this really does feel like the beginning of a new era of working. But please do not rush into it carelessly: take a calm look first at what data you want to entrust to a personal agent, only connect what you really need, and read the honest privacy concerns further down in this article. Curiosity, yes – master key, no.
+
 > **Updated 17 Dec 2026:** Cache can now be triggered via a text file – almost without using any tokens. How the hack works is explained below in the new section "Update: A doorbell for the turtle". Later that same evening, 25 pre-authorised codes were added, including an email trigger – see "Update 2: Codes instead of free-form commands".
 
 ## Genesis: And there was an agent
@@ -214,3 +216,8 @@ This article, by the way, started as a draft, was read by me before publication,
 *Meta moment: the screenshots for this article arrived via chat – with instructions to build them straight into the draft.*
 
 And behold, it was … a beginning. To be continued, as soon as the turtle learns something new again.
+
+---
+
+> **One more time at the end, as an advertisement / invitation:** If this article has made you curious and you would like to test Muse yourself, please redeem my referral code **`QAUVBN`** within **48 hours**. I really do believe we are at the beginning of a new era of working here – which makes it all the more important to start consciously and not carelessly: take privacy seriously, only connect the accounts you need, and always review important steps first. Then curiosity can become a truly good tool.
+

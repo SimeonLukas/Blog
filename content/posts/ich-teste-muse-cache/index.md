@@ -10,6 +10,8 @@ vgwort = "https://vg04.met.vgwort.de/na/c5a00113ea3a431baff189e48f27b4d0"
 comment = true
 +++
 
+> **Werbung / Einladung:** Wer Muse selbst ausprobieren möchte, kann dafür meinen Referral-Code **`QAUVBN`** nutzen – bitte innerhalb von **48 Stunden** einlösen. Für mich fühlt sich das gerade wirklich wie der Anfang eines neuen Zeitalters des Arbeitens an. Aber bitte nicht leichtsinnig: Schau dir vorher in Ruhe an, welche Daten du einem persönlichen Agenten anvertrauen willst, verbinde nur, was du wirklich brauchst, und lies auch die ehrlichen Datenschutz-Bedenken weiter unten in diesem Artikel. Neugier ja – Generalschlüssel nein.
+
 > **Update 17.12.2026:** Cache lässt sich jetzt per Textdatei triggern – fast ohne Tokens. Wie der Hack funktioniert, steht unten im neuen Abschnitt „Update: Die Türklingel für die Schildkröte“. Später am selben Abend kamen noch 25 vorab autorisierte Codes dazu, inklusive E-Mail-Trigger – siehe „Update 2: Codes statt freier Befehle“.
 
 ## Genesis: Und es ward ein Agent
@@ -214,3 +216,8 @@ Dieser Artikel ist übrigens als Entwurf entstanden, wurde von mir gelesen, bevo
 *Meta-Moment: Die Screenshots für diesen Artikel kamen per Chat – mit der Anweisung, sie gleich in den Entwurf einzubauen.*
 
 Und siehe, es war … ein Anfang. Fortsetzung folgt, sobald die Schildkröte wieder etwas Neues gelernt hat.
+
+---
+
+> **Zum Schluss noch einmal als Werbung / Einladung:** Wenn dich dieser Artikel neugierig gemacht hat und du Muse selbst testen möchtest, löse meinen Referral-Code **`QAUVBN`** bitte innerhalb von **48 Stunden** ein. Ich glaube wirklich, wir stehen hier am Anfang eines neuen Zeitalters des Arbeitens – umso wichtiger ist es, bewusst und nicht leichtsinnig damit anzufangen: Datenschutz ernst nehmen, nur nötige Konten verbinden und wichtige Schritte immer erst prüfen lassen. Dann kann aus Neugier ein richtig gutes Werkzeug werden.
+
