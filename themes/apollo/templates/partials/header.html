@@ -1,96 +1,109 @@
 {% import "macros/macros.html" as post_macros %}
-
+{# SEO: canonical, description, Open Graph, Twitter, hreflang, JSON-LD #}
+{% set current_path = current_path | default(value="/") %}
+{% set canonical = current_url | default(value=config.base_url ~ "/") %}
+{% if page.title is defined and page.title %}
+  {% set seo_title = page.title ~ " | Simeon Stanek" %}
+  {% set og_title = page.title %}
+{% elif section.title is defined and section.title and current_path != "/" and current_path != "/en/" %}
+  {% set seo_title = section.title ~ " | " ~ config.title %}
+  {% set og_title = section.title %}
+{% else %}
+  {% set seo_title = config.title %}
+  {% set og_title = config.title %}
+{% endif %}
+{% if page.description is defined and page.description %}
+  {% set seo_description = page.description %}
+{% elif section.description is defined and section.description %}
+  {% set seo_description = section.description %}
+{% else %}
+  {% set seo_description = config.description %}
+{% endif %}
+{% set seo_image = config.extra.favicon %}
+{% if page.path is defined and page.assets is defined %}
+  {% set preview_path = page.path ~ "images/" ~ lang ~ "/preview.jpg" %}
+  {% if preview_path in page.assets %}{% set_global seo_image = config.base_url ~ preview_path %}{% endif %}
+{% endif %}
+{% set is_article = page.date is defined and page.date %}
 <head>
-    <link rel="help" type="text/markdown" href="/llms.txt">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    {% if page.extra.meta %}
-    <!-- the meta data config goes here  -->
-    {% for data in page.extra.meta %}
-    <meta {% for key, value in data%} {% if key=="property" and value=="og:title" %} {% set_global
-        page_has_og_title=true -%} {% endif %} {% if key=="property" and value=="og:description" %} {% set_global
-        page_has_og_description=true -%} {% endif %} {% if key=="name" and value=="description" %} {% set_global
-        page_has_description=true -%} {% endif %} {{ key }}="{{ value }}" {% endfor %} />
-    {% endfor %}
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description | truncate(length=160, end="…") | escape }}">
+    <meta name="author" content="Simeon Stanek">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="{{ canonical | safe }}">
+    {% if page.translations is defined %}
+      {% for t in page.translations %}<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}">
+      {% endfor %}
+    {% elif section.translations is defined %}
+      {% for t in section.translations %}<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}">
+      {% endfor %}
     {% endif %}
-
-    {# Site title #}
-    {% set current_path = current_path | default(value="/") %}
-    {% if current_path == "/" %}
-    <title>
-        {{ config.title | default(value="Home") }}
-      
-    </title>
-      <meta property="og:logo" content="{{ config.extra.favicon }}" />
-    {% if not page_has_og_title %}
-    <!-- <meta property="og:title" content="{{ config.title | default(value=" Home") }}" /> -->
-    {% endif %}
-
-    {% else %}
-    <title>
-        {% if page.title %} {{ page.title }}
-        {% elif section.title %} {{ section.title }}
-        {% elif config.title %} {{ config.title }}
-        {% else %} Post {% endif %}
-    </title>
-
-    {% if not page_has_description %}
-    {% if page.description %}
-    <meta name="description" content="{{ page.description | truncate(length=157, end="...") }}" />
-    {% elif config.description %}
-    <meta name="description" content="{{ config.description | truncate(length=157, end="...") }}" />
-    {% endif %}
-    {% endif %}
-
-    {% if page.path %}
-    <meta property="og:image" content="{{config.base_url | safe}}{{ page.path | safe }}/images/{{lang}}/preview.jpg" />
-    <meta property="og:logo" content="{{config.base_url | safe}}{{ page.path | safe }}/images{{lang}}/preview.jpg" />
-    <!-- twitter card -->
+    <link rel="alternate" hreflang="x-default" href="{{ config.base_url | safe }}/">
+    <link rel="help" type="text/markdown" href="/llms.txt">
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:title" content="{{ og_title | escape }}">
+    <meta property="og:description" content="{{ seo_description | truncate(length=200, end="…") | escape }}">
+    <meta property="og:url" content="{{ canonical | safe }}">
+    <meta property="og:type" content="{% if is_article %}article{% else %}website{% endif %}">
+    <meta property="og:locale" content="{% if lang == "en" %}en_US{% else %}de_DE{% endif %}">
+    <meta property="og:image" content="{{ seo_image | safe }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{config.base_url | safe}}{{ page.path | safe }}images/{{lang}}/preview.jpg">
-    {% elif config.extra.favicon %}
-    <meta property="og:image" content="{{ config.extra.favicon }}" />
+    <meta name="twitter:title" content="{{ og_title | escape }}">
+    <meta name="twitter:description" content="{{ seo_description | truncate(length=200, end="…") | escape }}">
+    <meta name="twitter:image" content="{{ seo_image | safe }}">
+    {% if is_article %}
+    <meta property="article:published_time" content="{{ page.date }}">
+    {% if page.updated is defined and page.updated %}<meta property="article:modified_time" content="{{ page.updated }}">{% endif %}
+    <meta property="article:author" content="Simeon Stanek">
+    {% if page.taxonomies.tags is defined %}{% for tag in page.taxonomies.tags %}<meta property="article:tag" content="{{ tag }}">
+    {% endfor %}{% endif %}
     {% endif %}
-
-    {% if not page_has_og_title %}
-    <meta property="og:title" content="{% if page.title -%}{{ page.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}" />
-    <!-- twitter title -->
-    <meta name="twitter:title" content="{% if page.title -%}{{ page.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}">
-    {% endif %}
-    {% endif %}
-
-    {% if not page_has_og_description %}
-    {% if page.description %}
-    <meta property="og:description" content="{{ page.description | truncate(length=157, end="...")}}"/>
-    <!-- twitter description -->
-    <meta name="twitter:description" content="{{ page.description | truncate(length=157, end="...") }}">
-    {% elif config.description %}
-    <meta property="og:description" content="{{ config.description | truncate(length=157, end="...") }}" />
-    <!-- twitter description -->
-    <meta name="twitter:description" content="{{ config.description | truncate(length=157, end="...") }}">
-
-
-    {% endif %}
-    {% endif %}
-
-    <meta property="og:url" content="{%if page.url %}{{ page.url }}{% else %}{{ config.base_url }}{% endif %}"/>
-    <meta property="og:type" content="article" />
-
-    <meta name="keywords"
-    content="Webdesign, Website, Benutzerfreundlichkeit, Responsive Design, Oberammergau, HTML, CSS, UX, UI, Grafikdesign, Typografie, Farbschema, Barrierefreiheit, SEO, Suchmaschinenoptimierung, Content-Strategie, Interaktionsdesign, Wireframes, Prototyping, Navigation, Mobile First, Usability-Tests, SSG, Garmisch-Partenkirchen, App">
-    <meta name="author" content="Simeon Stanek" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "{{ config.base_url | safe }}/#website",
+          "url": "{{ config.base_url | safe }}/",
+          "name": {{ config.title | json_encode | safe }},
+          "description": {{ config.description | json_encode | safe }},
+          "inLanguage": "{{ lang }}",
+          "author": { "@id": "{{ config.base_url | safe }}/#simeon-stanek" }
+        },
+        {
+          "@type": "Person",
+          "@id": "{{ config.base_url | safe }}/#simeon-stanek",
+          "name": "Simeon Stanek",
+          "url": "https://staneks.de/",
+          "sameAs": ["https://github.com/SimeonLukas", "https://indieweb.social/@simerl", "https://www.instagram.com/simeonstanek/"]
+        }{% if is_article %},
+        {
+          "@type": "BlogPosting",
+          "@id": "{{ canonical | safe }}#article",
+          "headline": {{ page.title | json_encode | safe }},
+          "description": {{ seo_description | json_encode | safe }},
+          "url": "{{ canonical | safe }}",
+          "image": "{{ seo_image | safe }}",
+          "datePublished": "{{ page.date }}"{% if page.updated is defined and page.updated %},
+          "dateModified": "{{ page.updated }}"{% endif %},
+          "inLanguage": "{{ lang }}",
+          "author": { "@id": "{{ config.base_url | safe }}/#simeon-stanek" },
+          "publisher": { "@id": "{{ config.base_url | safe }}/#simeon-stanek" },
+          "isPartOf": { "@id": "{{ config.base_url | safe }}/#website" }
+        }{% endif %}
+      ]
+    }
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="msapplication-TileColor" content="#00a300">
-    <meta name="theme-color" content="#ffffff">
-    <meta property="og:site_name" content="{{ config.title }}" />
-
-
+    <meta name="theme-color" content="#0d1b26">
     {# Favicon #}
     {% if config.extra.favicon %}
     <link rel="icon" type="image/png" href={{ config.extra.favicon }} />
@@ -166,8 +179,7 @@
     {% endif %}
 
     {# RSS #}
-    <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path=" atom.xml",
-        trailing_slash=false) }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS" href="{{ config.base_url | safe }}{% if lang == "en" %}/en{% endif %}/rss.xml">
 
 
     {% set theme = config.extra.theme | default(value="toggle") %}
@@ -202,10 +214,12 @@
     <script>setTheme(getSavedTheme());</script>
     {% endif %}
     <script src={{ get_url(path="js/index.js" ) }}></script>
+    {% if page.content is defined and page.content is containing("mermaid") %}
     <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: true });
   </script>
+    {% endif %}
 
     <link rel="stylesheet" type="text/css" media="screen" href={{ get_url(path="main.css" ) }} />
 

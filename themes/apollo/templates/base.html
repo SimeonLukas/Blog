@@ -1,8 +1,7 @@
 {% import "macros/macros.html" as post_macros %}
 
 <!DOCTYPE html>
-<html lang="de">
-<html class="dark light">
+<html lang="{{ lang | default(value="de") }}" class="dark light">
 
 {% include "partials/header.html" %}
 
