@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" class="dark light">
+
+
+
+
+
+  
+  
+
+
+  
+
+
+
+  
+  
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Muse: Cache, the Turtle with Its Own Computer | Simeon Stanek</title>
+    <meta name="description" content="A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about priv…">
+    <meta name="author" content="Simeon Stanek">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/">
+    
+      <link rel="alternate" hreflang="en" href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/">
+      <link rel="alternate" hreflang="de" href="https://simeon.staneks.de/posts/ich-teste-muse-cache/">
+      
+    
+    <link rel="alternate" hreflang="x-default" href="https://simeon.staneks.de/">
+    <link rel="help" type="text/markdown" href="/llms.txt">
+    <meta property="og:site_name" content="Blog by Simeon Stanek">
+    <meta property="og:title" content="Testing Muse: Cache, the Turtle with Its Own Computer">
+    <meta property="og:description" content="A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency.">
+    <meta property="og:url" content="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://simeon.staneks.de/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Testing Muse: Cache, the Turtle with Its Own Computer">
+    <meta name="twitter:description" content="A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency.">
+    <meta name="twitter:image" content="https://simeon.staneks.de/android-chrome-512x512.png">
+    
+    <meta property="article:published_time" content="2026-12-16T12:00:00+01:00">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta property="article:author" content="Simeon Stanek">
+    <meta property="article:tag" content="ai">
+    <meta property="article:tag" content="ai-agent">
+    <meta property="article:tag" content="muse">
+    <meta property="article:tag" content="automation">
+    <meta property="article:tag" content="privacy">
+    <meta property="article:tag" content="workflow">
+    
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://simeon.staneks.de/#website",
+          "url": "https://simeon.staneks.de/",
+          "name": "Blog by Simeon Stanek",
+          "description": "Simeon Stanek's blog about web development, technology, pastoral work and homelab projects – better to start imperfectly than wait perfectly.",
+          "inLanguage": "en",
+          "author": { "@id": "https://simeon.staneks.de/#simeon-stanek" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://simeon.staneks.de/#simeon-stanek",
+          "name": "Simeon Stanek",
+          "url": "https://staneks.de/",
+          "sameAs": ["https://github.com/SimeonLukas", "https://indieweb.social/@simerl", "https://www.instagram.com/simeonstanek/"]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#article",
+          "headline": "Testing Muse: Cache, the Turtle with Its Own Computer",
+          "description": "A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency.",
+          "url": "https://simeon.staneks.de/en/posts/ich-teste-muse-cache/",
+          "image": "https://simeon.staneks.de/android-chrome-512x512.png",
+          "datePublished": "2026-12-16T12:00:00+01:00",
+          "dateModified": "2026-12-17",
+          "inLanguage": "en",
+          "author": { "@id": "https://simeon.staneks.de/#simeon-stanek" },
+          "publisher": { "@id": "https://simeon.staneks.de/#simeon-stanek" },
+          "isPartOf": { "@id": "https://simeon.staneks.de/#website" }
+        }
+      ]
+    }
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0d1b26">
+    
+    
+    <link rel="icon" type="image/png" href=https:&#x2F;&#x2F;simeon.staneks.de&#x2F;android-chrome-512x512.png />
+    
+
+    
+    
+    <link href=https://simeon.staneks.de/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+    <script src=https://simeon.staneks.de/js/codeblock.js></script>
+    
+
+    
+    
+    <script src=https://simeon.staneks.de/js/toc.js></script>
+    
+
+    
+    
+    <script src=https://simeon.staneks.de/js/note.js></script>
+    
+    
+
+    
+    <link rel="alternate" type="application/rss+xml" title="Blog by Simeon Stanek RSS" href="https://simeon.staneks.de/en/rss.xml">
+
+
+    
+    
+    <link rel="stylesheet" type="text/css" href=https://simeon.staneks.de/theme/light.css />
+    <link id="darkModeStyle" rel="stylesheet" type="text/css" href="https://simeon.staneks.de/theme/dark.css" />
+    
+
+    <!-- Set the correct theme in the script -->
+    <script src=https://simeon.staneks.de/js/themetoggle.js></script>
+    
+    <script>setTheme(getSavedTheme());</script>
+    
+    <script src=https://simeon.staneks.de/js/index.js></script>
+    
+
+    <link rel="stylesheet" type="text/css" media="screen" href=https://simeon.staneks.de/main.css />
+
+    
+</head>
+
+<body onload="updatelanguage()">
+    <div class="content">
+        <header>
+    <div class="main">
+        <div> <a id="navigation_start" href=https:&#x2F;&#x2F;simeon.staneks.de>Blog by Simeon Stanek </a> 
+            <p style="font-size: xx-small;">Simeon Stanek&#x27;s blog about web development, technology, pastoral work and homelab projects – better to start imperfectly than wait perfectly.</p> 
+        </div>
+        <div class="socials">
+            
+            <a rel="me" href="https:&#x2F;&#x2F;indieweb.social&#x2F;@simerl" class="social mastodon">
+                <img alt=mastodon src=https://simeon.staneks.de/social_icons/mastodon.svg>
+            </a>
+            
+            <a rel="me" href="https:&#x2F;&#x2F;www.instagram.com&#x2F;simeonstanek&#x2F;" class="social instagram">
+                <img alt=instagram src=https://simeon.staneks.de/social_icons/instagram.svg>
+            </a>
+            
+            <a rel="me" href="https:&#x2F;&#x2F;github.com&#x2F;SimeonLukas" class="social github">
+                <img alt=github src=https://simeon.staneks.de/social_icons/github.svg>
+            </a>
+            
+            <a rel="me" href="https:&#x2F;&#x2F;buymeacoffee.com&#x2F;simeonlukas" class="social buy me a coffee">
+                <img alt=buy me a coffee src=https://simeon.staneks.de/social_icons/bmc-logo.svg>
+            </a>
+            
+            <a rel="me" href="&#x2F;rss.xml" class="social rss">
+                <img alt=rss src=https://simeon.staneks.de/social_icons/rss.svg>
+            </a>
+            
+        </div>
+    </div>
+
+    <nav>
+        
+        <a class="navigation_lang &#x2F;posts" href=&#x2F;posts style="margin-left: 0.5em">&#x2F;posts</a>
+        
+        <a class="navigation_lang &#x2F;pages" href=&#x2F;pages style="margin-left: 0.5em">&#x2F;pages</a>
+        
+        <a class="navigation_lang &#x2F;about" href=&#x2F;pages&#x2F;about style="margin-left: 0.5em">&#x2F;about</a>
+        
+        <a class="navigation_lang &#x2F;tags" href=&#x2F;tags style="margin-left: 0.5em">&#x2F;tags</a>
+        
+
+        
+        |<a id="dark-mode-toggle" onclick="toggleTheme(); event.preventDefault();" href="#">
+            <img src=https://simeon.staneks.de/feather/sun.svg id="sun-icon" style="filter: invert(1);" alt="Light" />
+            <img src=https://simeon.staneks.de/feather/moon.svg id="moon-icon" alt="Dark" />
+        </a>
+
+        <!-- Inititialize the theme toggle icons -->
+        <script>updateItemToggleTheme()</script>
+        
+        <a id="language-toggle" onclick="toggleLanguage(); event.preventDefault();" href="#">
+            <img src=https://simeon.staneks.de/feather/globe.svg alt="Change Language" /><span style="font-size: xx-small;" id="language-name">de</span>
+        </a>
+        <a id="search-toggle" href="#" aria-label="Suche" title="Suche (Ctrl+K)">
+            <img src=https://simeon.staneks.de/feather/search.svg alt="" />
+        </a>
+    </nav>
+</header>
+
+        
+<div id="search-overlay" hidden>
+    <div id="search-backdrop"></div>
+    <div id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <div id="search-head">
+            <span id="search-title">Suche</span>
+            <button id="search-close" type="button" aria-label="Suche schließen">&times;</button>
+        </div>
+        <input id="search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="Artikel suchen …" aria-label="Artikel suchen" aria-controls="search-results">
+        <p id="search-status" aria-live="polite"></p>
+        <ul id="search-results" role="listbox" aria-label="Suchergebnisse"></ul>
+        <p id="search-hint">↑↓ auswählen · Enter öffnen · Esc schließen</p>
+    </div>
+</div>
+<script defer src=https://simeon.staneks.de/js/search.js></script>
+
+
+        
+        
+    
+<main>
+    <article>
+        <div class="title">
+            
+            
+    <h1 class="page-header">
+        Testing Muse: Cache, the Turtle with Its Own Computer<span class="primary-color" style="font-size: 1.6em">.</span>
+    </h1>
+
+        </div>
+        
+        <p class="updated-badge-row">
+    <span class="updated-badge" title="This post was updated">
+        <span class="updated-badge-dot" aria-hidden="true"></span>Updated on Dec 17, 2026</span>
+</p>
+        
+
+        A chatbot answers, an agent acts: I am testing Muse, a personal AI agent with its own virtual machine, memory and browser – including honest concerns about privacy, control and dependency.
+
+        
+
+        
+        
+        
+            <div class="toc-container">
+                <h1 class="toc-title">Table of Contents</h1>
+                <ul class="toc-list">
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#genesis-and-there-was-an-agent">Genesis: And there was an agent</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#what-is-muse-exactly">What is Muse, exactly?</a>
+                            
+                                <ul>
+                                    
+                                        <li>
+                                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#the-game-changer-it-can-extend-itself">The game changer: it can extend itself</a>
+                                        </li>
+
+                                        
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#the-specs-or-what-is-in-the-workshop">The specs, or: what is in the workshop?</a>
+                            
+                                <ul>
+                                    
+                                        <li>
+                                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#a-look-inside-the-workshop">A look inside the workshop</a>
+                                        </li>
+
+                                        
+                                    
+                                        <li>
+                                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#and-what-about-hermes">And what about Hermes?</a>
+                                        </li>
+
+                                        
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#phone-agent-or-vm-agent-both-please">Phone agent or VM agent? Both, please</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#and-now-honestly-the-concerns">And now honestly: the concerns</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#the-potential-or-why-i-am-grinning-anyway">The potential, or: why I am grinning anyway</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#meta-how-this-article-came-to-be">Meta: how this article came to be</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#update-a-doorbell-for-the-turtle">Update: A doorbell for the turtle</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#update-2-codes-instead-of-free-form-commands">Update 2: Codes instead of free-form commands</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/#epilogue-the-turtle-stays-in-the-race">Epilogue: the turtle stays in the race</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+        
+        
+
+        <section class="body">
+            <blockquote>
+<p><strong>Advertisement / invitation:</strong> If you would like to try Muse yourself, you can use my referral code <strong><code>QAUVBN</code></strong> – please redeem it within <strong>48 hours</strong>. To me, this really does feel like the beginning of a new era of working. But please do not rush into it carelessly: take a calm look first at what data you want to entrust to a personal agent, only connect what you really need, and read the honest privacy concerns further down in this article. Curiosity, yes – master key, no.</p>
+</blockquote>
+<blockquote>
+<p><strong>Updated 17 Dec 2026:</strong> Cache can now be triggered via a text file – almost without using any tokens. How the hack works is explained below in the new section "Update: A doorbell for the turtle". Later that same evening, 25 pre-authorised codes were added, including an email trigger – see "Update 2: Codes instead of free-form commands".</p>
+</blockquote>
+<h2 id="genesis-and-there-was-an-agent"><a class="zola-anchor" href="#genesis-and-there-was-an-agent" aria-label="Anchor link for: genesis-and-there-was-an-agent">Genesis: And there was an agent</a></h2>
+<p>Regular readers know I have a soft spot for tools you can not only use, but also take apart a little. Zola instead of WordPress, local models instead of cloud-only, a mini PC quietly computing through the night. And now this: I am testing <strong>Muse</strong>, a personal AI agent. Mine is called Cache, is a turtle 🐢 and – this is the crucial part – has its own computer.</p>
+<p>Not metaphorically. Really. Its own virtual machine with files, a terminal, a browser and everything you need to not just talk, but work.</p>
+<blockquote>
+<p>A chatbot answers. An agent acts.</p>
+</blockquote>
+<p>That one sentence is basically the whole article. But being me, it gets longer anyway.</p>
+<h2 id="what-is-muse-exactly"><a class="zola-anchor" href="#what-is-muse-exactly" aria-label="Anchor link for: what-is-muse-exactly">What is Muse, exactly?</a></h2>
+<p>Picture a normal chatbot: you ask, it answers, you copy the result somewhere and do the rest yourself. Nice, but still manual work with better autocomplete.</p>
+<p>An agent like Muse flips that around. It gets a task – "build me a prototype from this", "sort this", "remind me about that", "write a draft and save it as a draft" – and works through it in several steps: researching, creating files, using tools, checking intermediate results, taking a different route if needed. What comes back is not just text, but a result: a document, a website, an image, a video, a voice message. Or, as with this article, all of it at once.</p>
+<p>A few things you only notice once you have them:</p>
+<ul>
+<li><strong>Memory:</strong> The agent remembers preferences, decisions and open threads. You do not start from scratch in every conversation.</li>
+<li><strong>Proactive work:</strong> It can keep working in the background, watch things and report back when something is done or changes. Like a colleague who never sleeps, but thankfully never needs a coffee break either.</li>
+<li><strong>Voice:</strong> Answers come as text and voice message, so dictating instead of typing is a real option.</li>
+</ul>
+<p><img src="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/images/chat-cache-podcast.jpg" alt="Cache in chat: turtle avatar, status display and voice message" />
+<em>Cache at work: while the podcast is being produced in the background, the answer arrives as text and voice message.</em></p>
+<h3 id="the-game-changer-it-can-extend-itself"><a class="zola-anchor" href="#the-game-changer-it-can-extend-itself" aria-label="Anchor link for: the-game-changer-it-can-extend-itself">The game changer: it can extend itself</a></h3>
+<p>My favourite example of what an agent with its own computer means is the voice output. The app does not really provide for it. So I simply told Cache: "Install Piper TTS." And Cache did – on its own VM, including a German voice and a bit of fine-tuning until it sounded like the bright comic turtle I wanted. Since then, every answer also comes as a voice message.</p>
+<p>That sounds like a small thing, but it is the actual point: the agent's abilities do not end at what the app ships with. If a tool is missing, it installs it. If a script is missing, it writes it. For me, that was the moment a nice assistant became a real tool.</p>
+<ul>
+<li><strong>Connected accounts:</strong> Calendar, email, tasks, files, code repositories – whatever you connect, the agent can read and work with on your behalf. Whatever you do not connect stays closed. More on that in a moment, promised.</li>
+</ul>
+<h2 id="the-specs-or-what-is-in-the-workshop"><a class="zola-anchor" href="#the-specs-or-what-is-in-the-workshop" aria-label="Anchor link for: the-specs-or-what-is-in-the-workshop">The specs, or: what is in the workshop?</a></h2>
+<p>Technically, all of this is refreshingly down to earth:</p>
+<ul>
+<li><strong>Its own VM:</strong> A Linux machine in the cloud, just for this agent. Its files, scripts and tools live there; that is where things get built and tested.</li>
+<li><strong>Browser:</strong> A real browser that can open websites, fill in forms and take screenshots – including the moments when websites behave like websites.</li>
+<li><strong>Tools and connectors:</strong> Interfaces to services you deliberately connect, plus the option to write small helpers for everything else.</li>
+<li><strong>Schedules:</strong> Recurring tasks, reminders and checks run automatically, even with your phone in your pocket.</li>
+<li><strong>Phone connection:</strong> On the smartphone, the agent is close to everyday life – calendar, contacts, short messages in between, a photo here, a voice note there.</li>
+</ul>
+<p>In a way, this is the inverse of my Hermes experiment: there I tried to squeeze a big model onto small hardware. Here the model simply gets a proper workplace – and I watch what it does with it.</p>
+<h3 id="a-look-inside-the-workshop"><a class="zola-anchor" href="#a-look-inside-the-workshop" aria-label="Anchor link for: a-look-inside-the-workshop">A look inside the workshop</a></h3>
+<p>What does such a workplace look like? Surprisingly unspectacular: a Linux VM (x86_64) with 4 CPU cores, about 7.8 GB of RAM and roughly 150 GB of disk. No GPU – which you notice at the latest when a large speech model has to compute on the CPU. In return, everything is neatly organised in files you can read, check and, if needed, edit by hand:</p>
+<p><img src="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/images/workspace-terminal.jpg" alt="Terminal: VM specs and Cache&#39;s generic workspace structure" />
+<em>The turtle's workplace: modest hardware, clear structure. Only the generic framework is shown, no private content.</em></p>
+<p>There is a file for the working rules, one for the personality, one for name and avatar, one for what the agent may know about its human, and a long-term memory in Markdown. Below that, a workspace with self-installed tools, ongoing projects and its own working instructions. As a Zola fan, I naturally love this: in the end, an AI agent is also just a few well-sorted text files – plus a model that reads them.</p>
+<p>If you want the details: the structure is documented as text in my <a href="https://github.com/SimeonLukas/cache-struktur">cache-struktur</a> repo – it is public, anyone can take a look. It contains only the folder tree, file lists and explanations, no passwords and no contents of private files. In short: Markdown files for rules, personality, identity, user and memory on top, and below them the workspace with tools, projects, custom skills and connectors.</p>
+<h3 id="and-what-about-hermes"><a class="zola-anchor" href="#and-what-about-hermes" aria-label="Anchor link for: and-what-about-hermes">And what about Hermes?</a></h3>
+<p>Anyone looking into personal agents quickly comes across the <strong>Hermes Agent</strong> by Nous Research – and recognises a surprising amount: open source, self-hosted on your own hardware or a small server, personality in a <code>SOUL.md</code>, memory in <code>MEMORY.md</code> and <code>USER.md</code>, working rules in <code>AGENTS.md</code>, plus skills as reusable instructions. Cache has the same file names and the same pattern: an agent that remembers, builds its own tools and thinks in text files you can read.</p>
+<p>The difference is less the pattern than how it is operated. With Hermes you run it yourself: your own machine, your own model or model access, your own responsibility for updates, security and availability – in return, full control and open source. Muse is Meta's managed variant: VM, browser, memory and model come ready-made, you connect your accounts and get going – in return you give up some control and data sovereignty, exactly the concerns further below. Same recipe, different kitchen: one cooks at home, the other goes to a restaurant and watches the chef over his shoulder.</p>
+<p>And the toolbox keeps growing: next to Piper TTS for Cache's own voice, <strong>Qwen3-TTS</strong> also runs locally on the VM. With it, Cache can – when I wish – even clone my voice: the large 1.7B model, a reference recording of me, quality over speed. On a CPU without a GPU that takes its time, but the result is astonishingly good. The podcast for this article was made exactly that way: my lines with the cloned voice, Cache's answers with Piper. Two self-installed extensions, one dialogue. It hardly gets more agent than that.</p>
+<h2 id="phone-agent-or-vm-agent-both-please"><a class="zola-anchor" href="#phone-agent-or-vm-agent-both-please" aria-label="Anchor link for: phone-agent-or-vm-agent-both-please">Phone agent or VM agent? Both, please</a></h2>
+<p>AI agents roughly fall into two camps. Some live on the phone: close by, quickly reachable, good for appointments, reminders and everything you do on the go. Others have their own computer: good for anything that takes time, needs files or consists of many steps.</p>
+<p>The interesting part is the combination. The phone is the doorbell, the VM is the workshop. A short message comes in at the front – "just quickly do …" – and a finished result comes out at the back, ready to check and approve.</p>
+<p><img src="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/images/chat-portfolio-auftrag.jpg" alt="A task by voice message: update the portfolio" />
+<em>This is what a task looks like: dictated by voice message, recognition errors included – understood anyway.</em></p>
+<p><img src="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/images/chat-portfolio-fertig.jpg" alt="The finished task with voice message" />
+<em>And this is how the result comes back: briefly summarised, as text and to listen to.</em></p>
+<h2 id="and-now-honestly-the-concerns"><a class="zola-anchor" href="#and-now-honestly-the-concerns" aria-label="Anchor link for: and-now-honestly-the-concerns">And now honestly: the concerns</a></h2>
+<p>Enough enthusiasm. Now the part that matters at least as much to me.</p>
+<p><strong>Privacy is not fine print, it is the main question.</strong> An agent that knows nothing about you cannot help you. An agent that knows everything about you is a risk. In between lies the actual work: consciously deciding what to connect – and what not to.</p>
+<p>A few principles I take from that:</p>
+<ol>
+<li><strong>Only grant what is necessary.</strong> Every connected service is a key. You would not hand a tradesperson the master key to the whole house to paint the kitchen.</li>
+<li><strong>Have important steps shown first.</strong> Sending, publishing, deleting, paying: that belongs on the table before it happens, not after. A good agent presents drafts and waits for a yes.</li>
+<li><strong>Keep access revocable.</strong> App passwords instead of your main password, secure input forms instead of passwords in chat, and the ability to cut every access at any time.</li>
+<li><strong>Check the results.</strong> Agents are fast and confident – including when they are wrong.</li>
+<li><strong>Keep dependency in view.</strong> If the agent eventually knows everything and I know nothing, I have a problem.</li>
+</ol>
+<p>And yes: data a cloud agent processes is processed in a cloud. If you do not want that, local models remain the alternative – with all the compromises I have already lamented on this blog. Both have their place. What matters is deciding consciously, not out of convenience.</p>
+<h2 id="the-potential-or-why-i-am-grinning-anyway"><a class="zola-anchor" href="#the-potential-or-why-i-am-grinning-anyway" aria-label="Anchor link for: the-potential-or-why-i-am-grinning-anyway">The potential, or: why I am grinning anyway</a></h2>
+<p>Despite all concerns: the potential is big. Not because an agent "can do everything", but because it takes over the boring intermediate steps where good ideas usually die. The research, the formatting, the sorting, the reminding, building the first draft. What remains is what was my job anyway: deciding, checking, taking responsibility.</p>
+<p>Maybe that is the most honest description: a good agent does not make me redundant, it makes me less of a clerk to my own ideas.</p>
+<h2 id="meta-how-this-article-came-to-be"><a class="zola-anchor" href="#meta-how-this-article-came-to-be" aria-label="Anchor link for: meta-how-this-article-came-to-be">Meta: how this article came to be</a></h2>
+<p>And because it fits this topic so well, here is the story of how this text was made – it is, in itself, the best example.</p>
+<p>It all started with a voice message from me, roughly: "I need a new blog article. I am testing Muse, that is, you. Write from my point of view what you can do, your advantages, requirements and specs – but also honestly the privacy concerns. Do not write how much I have shared with you. And make an audio MP3 as a dialogue, like a podcast. Use the deploy script from my blog so image and video get generated. Draft only, I want to read it first."</p>
+<p>Cache answered the way Cache answers: first as text, then as a voice message – and got to work. Reading my other posts to match my tone. Writing the draft, in German and English. Rendering preview images. Writing a podcast dialogue and generating my lines with the voice clone, which on a CPU without a GPU honestly takes its time. The turtle is the programme here, too.</p>
+<p>Then came my additions, one after another, as is my way:</p>
+<ol>
+<li><strong>Screenshots:</strong> "Build those into the draft too!" – the chat images you saw above.</li>
+<li><strong>Voice output:</strong> "Definitely include that voice output can simply be switched on, even though the app does not really provide for it. That is a big game changer."</li>
+<li><strong>Workshop:</strong> "Show the file structure, the workspace, what kind of Linux PC it is. And include that Qwen3-TTS runs locally with you and can clone my voice."</li>
+<li><strong>Meta:</strong> "Also describe how this blog article itself came to be, how many iterations there were." – exactly this section.</li>
+<li><strong>Upload:</strong> "Why can't you just upload that via Git?" – good question. Answer: the GitHub connection can only write text files, not MP3s, images or video. So we took the detour via the web interface. And promptly the upload raced the automatic deploy, and my local deploy script got a rejected push – no data loss, just two diligent systems at once. That, too, is part of the truth about agents: they do not make work magically error-free, only faster. You still have to check.</li>
+<li><strong>Structure:</strong> "Can you push your whole file structure into a private repo, just as text?" – yes, but only the structure, without passwords and without the contents of private files. Exactly the boundary from the privacy section, applied in practice straight away.</li>
+<li><strong>Comparison:</strong> "Link the structure repo and compare Muse fairly with the Hermes Agent." – hence the section further above. The article simply keeps growing as long as I keep sending messages.</li>
+</ol>
+<p>Seven iterations after the first assignment, each of them a short message from me, each worked into the draft by Cache, without me touching a single file. That is, if you like, the whole article in miniature: I decide and correct, the agent builds and sorts. And in the end I read the draft before anything is published – as it should be.</p>
+<h2 id="update-a-doorbell-for-the-turtle"><a class="zola-anchor" href="#update-a-doorbell-for-the-turtle" aria-label="Anchor link for: update-a-doorbell-for-the-turtle">Update: A doorbell for the turtle</a></h2>
+<p>One day after publishing, the next hack arrived, and honestly it is one of my favourites so far: I can now trigger Cache from the outside without it having to stay awake and burn tokens the whole time.</p>
+<p>Here is how it works: a small hook on Cache's side polls a tiny text file every five seconds – just a number, a counter. The script runs without a language model, so it uses no tokens. If the number stays the same, nothing happens. Nobody wakes up. When an n8n webhook on my server increments the number, the hook notices the change and only then wakes Cache up.</p>
+<p>The whole thing is a small Bash script – that is all it takes:</p>
+<pre data-lang="bash" style="background-color:#fafafa;color:#61676c;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="font-style:italic;color:#abb0b6;">#!/usr/bin/env bash
+</span><span style="color:#f07171;">set</span><span> -euo pipefail
+</span><span style="color:#f07171;">source </span><span style="color:#86b300;">&quot;$</span><span>HATCH_HOOK_RUNTIME</span><span style="color:#86b300;">&quot;
+</span><span>
+</span><span>state_dir</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;$</span><span>HOME</span><span style="color:#86b300;">/hooks/state&quot;
+</span><span>state_file</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;$</span><span>state_dir</span><span style="color:#86b300;">/cache-bit-trigger.txt&quot;
+</span><span style="color:#f29718;">mkdir</span><span style="color:#ff8f40;"> -p </span><span style="color:#86b300;">&quot;$</span><span>state_dir</span><span style="color:#86b300;">&quot;
+</span><span>
+</span><span style="color:#fa6e32;">if </span><span style="color:#ed9366;">! </span><span>bit</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;$</span><span>(</span><span style="color:#f29718;">curl</span><span style="color:#ff8f40;"> --fail --silent --show-error --max-time</span><span style="color:#86b300;"> 10 &quot;https://auto.staneks.de/cache-bit.txt&quot; </span><span style="color:#ff8f40;">2</span><span style="color:#ed9366;">&gt;</span><span style="color:#86b300;">/dev/null</span><span>)</span><span style="color:#86b300;">&quot;</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  </span><span style="color:#f29718;">log </span><span style="color:#86b300;">&quot;fetch_failed&quot; &#39;{&quot;url&quot;:&quot;https://auto.staneks.de/cache-bit.txt&quot;}&#39;
+</span><span>  </span><span style="color:#f29718;">silent </span><span style="color:#86b300;">&quot;status endpoint not reachable yet&quot; &#39;{}&#39;
+</span><span>  </span><span style="color:#f07171;">exit</span><span> 0
+</span><span style="color:#fa6e32;">fi
+</span><span>
+</span><span>bit</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;$</span><span>(</span><span style="color:#f07171;">printf </span><span style="color:#86b300;">&#39;%s&#39; &quot;$</span><span>bit</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">| </span><span style="color:#f29718;">tr</span><span style="color:#ff8f40;"> -d </span><span style="color:#86b300;">&#39;[:space:]&#39;</span><span>)</span><span style="color:#86b300;">&quot;
+</span><span>
+</span><span style="color:#fa6e32;">if </span><span style="color:#ed9366;">! </span><span style="color:#f07171;">printf </span><span style="color:#86b300;">&#39;%s&#39; &quot;$</span><span>bit</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">| </span><span style="color:#f29718;">grep</span><span style="color:#ff8f40;"> -Eq </span><span style="color:#86b300;">&#39;^[0-9]+$&#39;</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  </span><span style="color:#f29718;">log </span><span style="color:#86b300;">&quot;invalid_bit&quot; &#39;{&quot;reason&quot;:&quot;not a plain counter&quot;}&#39;
+</span><span>  </span><span style="color:#f29718;">silent </span><span style="color:#86b300;">&quot;invalid counter value&quot; &#39;{}&#39;
+</span><span>  </span><span style="color:#f07171;">exit</span><span> 0
+</span><span style="color:#fa6e32;">fi
+</span><span>
+</span><span>prev</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;&quot;
+</span><span style="color:#fa6e32;">if </span><span style="color:#f07171;">[ </span><span style="color:#ff8f40;">-f </span><span style="color:#86b300;">&quot;$</span><span>state_file</span><span style="color:#86b300;">&quot; </span><span style="color:#f07171;">]</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  prev</span><span style="color:#ed9366;">=</span><span style="color:#86b300;">&quot;$</span><span>(</span><span style="color:#f29718;">tr</span><span style="color:#ff8f40;"> -d </span><span style="color:#86b300;">&#39;[:space:]&#39; </span><span style="color:#ed9366;">&lt; </span><span style="color:#86b300;">&quot;$</span><span>state_file</span><span style="color:#86b300;">&quot;</span><span>)</span><span style="color:#86b300;">&quot;
+</span><span style="color:#fa6e32;">fi
+</span><span>
+</span><span style="color:#fa6e32;">if </span><span style="color:#f07171;">[ </span><span style="color:#ff8f40;">-z </span><span style="color:#86b300;">&quot;$</span><span>prev</span><span style="color:#86b300;">&quot; </span><span style="color:#f07171;">]</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  </span><span style="color:#fa6e32;">if </span><span style="color:#f07171;">[ </span><span style="color:#86b300;">&quot;$</span><span>{HATCH_HOOK_DRY_RUN</span><span style="color:#ed9366;">:-</span><span style="color:#86b300;">0</span><span>}</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">!= </span><span style="color:#86b300;">&quot;1&quot; </span><span style="color:#f07171;">]</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>    </span><span style="color:#f07171;">printf </span><span style="color:#86b300;">&#39;%s&#39; &quot;$</span><span>bit</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">&gt; </span><span style="color:#86b300;">&quot;$</span><span>state_file</span><span style="color:#86b300;">&quot;
+</span><span>  </span><span style="color:#fa6e32;">fi
+</span><span>  </span><span style="color:#f29718;">silent </span><span style="color:#86b300;">&quot;baseline stored&quot; &quot;{</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">bit</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">:$</span><span>bit</span><span style="color:#86b300;">}&quot;
+</span><span>  </span><span style="color:#f07171;">exit</span><span> 0
+</span><span style="color:#fa6e32;">fi
+</span><span>
+</span><span style="color:#fa6e32;">if </span><span style="color:#f07171;">[ </span><span style="color:#86b300;">&quot;$</span><span>bit</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">= </span><span style="color:#86b300;">&quot;$</span><span>prev</span><span style="color:#86b300;">&quot; </span><span style="color:#f07171;">]</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  </span><span style="color:#f29718;">silent </span><span style="color:#86b300;">&quot;unchanged&quot; &quot;{</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">bit</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">:$</span><span>bit</span><span style="color:#86b300;">}&quot;
+</span><span>  </span><span style="color:#f07171;">exit</span><span> 0
+</span><span style="color:#fa6e32;">fi
+</span><span>
+</span><span style="color:#fa6e32;">if </span><span style="color:#f07171;">[ </span><span style="color:#86b300;">&quot;$</span><span>{HATCH_HOOK_DRY_RUN</span><span style="color:#ed9366;">:-</span><span style="color:#86b300;">0</span><span>}</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">!= </span><span style="color:#86b300;">&quot;1&quot; </span><span style="color:#f07171;">]</span><span style="color:#ed9366;">; </span><span style="color:#fa6e32;">then
+</span><span>  </span><span style="color:#f07171;">printf </span><span style="color:#86b300;">&#39;%s&#39; &quot;$</span><span>bit</span><span style="color:#86b300;">&quot; </span><span style="color:#ed9366;">&gt; </span><span style="color:#86b300;">&quot;$</span><span>state_file</span><span style="color:#86b300;">&quot;
+</span><span style="color:#fa6e32;">fi
+</span><span style="color:#f29718;">wake </span><span style="color:#86b300;">&quot;cache-bit counter changed&quot; &quot;{</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">bit</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">:$</span><span>bit</span><span style="color:#86b300;">,</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">previous</span><span style="color:#4cbf99;">\&quot;</span><span style="color:#86b300;">:$</span><span>prev</span><span style="color:#86b300;">}&quot;
+</span></code></pre>
+<p>The actual task is not in that public text file – that file is just the doorbell. The task itself lives in a non-public text file on my server that cannot be fetched from outside. Cache reads it when it wakes up, empties it afterwards so nothing runs twice, and gets to work. Doorbell outside, letter inside. That separation matters to me for privacy: the only public part is a meaningless counter; the content stays private.</p>
+<p>And what was the first task sent this way? "Create a trigger via n8n that lets you control my Squeezebox." Said and done: Cache built itself an n8n workflow to control my Squeezeboxes – play, pause, volume, favourites, individual rooms. Shortly afterwards, 3 Doors Down was playing in the study on request, then white noise again, and a spoken message from Cache played only in the kitchen while the other rooms carried on undisturbed.</p>
+<p>That, for me, is the real point of this update: an agent that only wakes up when there is something to do, and that builds its own interfaces into my world – from webhook to music box. The turtle has a doorbell now. And it hears remarkably well.</p>
+<h2 id="update-2-codes-instead-of-free-form-commands"><a class="zola-anchor" href="#update-2-codes-instead-of-free-form-commands" aria-label="Anchor link for: update-2-codes-instead-of-free-form-commands">Update 2: Codes instead of free-form commands</a></h2>
+<p>Later that evening came the security question – and it is a fair one: if Cache simply executed free-form text from a file whenever it woke up, anyone who got hold of that file could slip commands to the turtle. That is exactly why free-form text from files and emails runs into a security check: outside content is not an instruction from me.</p>
+<p>The solution is not a trick to bypass that check, but an allowlist: the file now only contains <code>CODE:&lt;number&gt;</code>, for example <code>CODE:6</code>. What the number means is something I defined and authorised beforehand, here in the chat. A small script empties the file and reports only the code number, never any free-form content. Cache then runs exactly the pre-approved, read-only task. New codes are only added when I confirm them in the chat.</p>
+<p>Which codes exist and what they mean stays private – that list does not belong in a public article.</p>
+<p>All codes are deliberately read-only and reporting-only: nothing is sent, changed or deleted. Playing music, for example, is not among them – that would need extra authorisation.</p>
+<p>Then it became really practical: an n8n workflow with an email trigger (IMAP) watches my mailbox. When an email arrives for bms@staneks.de – the address for the school website – n8n automatically writes <code>CODE:6</code> into the task file and increments the cache bit. The hook wakes Cache, and Cache reports the new email to me, including a draft reply. Still, nothing is sent without my yes.</p>
+<p>The test that evening worked: I sent a test email to bms@staneks.de, and shortly afterwards Cache reported back with the result. Doorbell, code, turtle – in that order. And security stays where it belongs: the instruction does not come from the email, but from my pre-authorised list.</p>
+<h2 id="epilogue-the-turtle-stays-in-the-race"><a class="zola-anchor" href="#epilogue-the-turtle-stays-in-the-race" aria-label="Anchor link for: epilogue-the-turtle-stays-in-the-race">Epilogue: the turtle stays in the race</a></h2>
+<p>Cache is a turtle. That was a deliberate choice: slow in name, persistent in practice. After the first days of testing I can say: the turtle now has a computer, a browser and a surprisingly good memory. Whether it also becomes wise depends – as with us humans – less on the technology than on how you use it.</p>
+<p>This article, by the way, started as a draft, was read by me before publication, and the audio version is a dialogue between me and Cache. If you want to know how that sounds: just press play above.</p>
+<p><img src="https://simeon.staneks.de/en/posts/ich-teste-muse-cache/images/chat-screenshots-einbauen.jpg" alt="Screenshots from the chat being built into the draft" />
+<em>Meta moment: the screenshots for this article arrived via chat – with instructions to build them straight into the draft.</em></p>
+<p>And behold, it was … a beginning. To be continued, as soon as the turtle learns something new again.</p>
+<hr />
+<blockquote>
+<p><strong>One more time at the end, as an advertisement / invitation:</strong> If this article has made you curious and you would like to test Muse yourself, please redeem my referral code <strong><code>QAUVBN</code></strong> within <strong>48 hours</strong>. I really do believe we are at the beginning of a new era of working here – which makes it all the more important to start consciously and not carelessly: take privacy seriously, only connect the accounts you need, and always review important steps first. Then curiosity can become a truly good tool.</p>
+</blockquote>
+
+        </section>
+        
+            <img src="https:&#x2F;&#x2F;vg04.met.vgwort.de&#x2F;na&#x2F;c5a00113ea3a431baff189e48f27b4d0" width="1" height="1" alt="">
+        
+    </article>
+    <hr>
+    <br>
+    <div class="meta">
+        
+            <span class="date-label-posted">:: Posted on </span><time>2026-12-16</time>
+        
+
+        
+    <span class="updated-badge" title="This post was updated">
+        <span class="updated-badge-dot" aria-hidden="true"></span>Updated on Dec 17, 2026</span>
+
+
+        
+
+        
+        
+                <span class="tags-label"> :: Tags:</span>
+                <span class="tags">
+                        <a href="https://simeon.staneks.de/tags/ai/" class="post-tag">ai</a>, 
+                    
+                        <a href="https://simeon.staneks.de/tags/ai-agent/" class="post-tag">ai-agent</a>, 
+                    
+                        <a href="https://simeon.staneks.de/tags/muse/" class="post-tag">muse</a>, 
+                    
+                        <a href="https://simeon.staneks.de/tags/automation/" class="post-tag">automation</a>, 
+                    
+                        <a href="https://simeon.staneks.de/tags/privacy/" class="post-tag">privacy</a>, 
+                    
+                        <a href="https://simeon.staneks.de/tags/workflow/" class="post-tag">workflow</a>
+                    
+                </span>
+        
+
+        
+       
+                
+     
+
+            
+                
+                :: <a href="https:&#x2F;&#x2F;github.com&#x2F;SimeonLukas&#x2F;Blog&#x2F;tree&#x2F;main&#x2F;content&#x2F;posts&#x2F;ich-teste-muse-cache&#x2F;index.en.md" target="_blank" rel="noopener noreferrer"> Source Code</a>
+            
+
+        
+
+    </div>
+
+    
+    
+        
+    
+
+    
+        
+        
+        
+        
+            
+        
+            
+        
+            
+        
+            
+                
+            
+        
+
+        
+        
+        <div class="video-link" style="margin-top: 2em; padding: 1em; border-top: 1px solid #ccc;display: flex; flex-direction: column; align-items: center;">
+            
+                <video style="width: auto; max-width: 320px;" controls>
+                    <source src="https:&#x2F;&#x2F;simeon.staneks.de&#x2F;en&#x2F;posts&#x2F;ich-teste-muse-cache&#x2F;video&#x2F;ich-teste-muse-cache-en.mp4" onerror="this.parentElement.parentElement.style.display='none';" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            
+        </div>
+    
+
+
+
+</main>
+
+
+
+        
+            
+        
+
+        
+        <br>
+        <hr>
+        <div class="giscus" >
+        <script src="https://giscus.app/client.js"
+        data-repo="SimeonLukas/Blog"
+        data-repo-id="R_kgDONSw5PA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDONSw5PM4CkoL8"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="https:&#x2F;&#x2F;simeon.staneks.de/css/giscus.css"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+    </div>
+    <br>
+    <br>
+    <br>
+        
+
+    </div>
+</body>
+
+</html>
